@@ -1,0 +1,21 @@
+name: Comprobaciones
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  money:
+    name: Importes y precisión en céntimos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compilar pruebas
+        run: javac -encoding UTF-8 -d build/tests app/src/es/bolsillo/app/Money.java tests/MoneyTest.java
+      - name: Validar importes
+        run: java -cp build/tests MoneyTest
