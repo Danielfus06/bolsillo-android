@@ -125,4 +125,3 @@ java -cp build/tests MoneyTest
 ## Inspiración
 
 El flujo de registro está inspirado en un vídeo de captura rápida de gastos y en [Expense Tracker de Easlo](https://www.easlo.co/templates/expense-tracker). Bolsillo es una implementación independiente para Android; no es una aplicación oficial de Easlo, Notion o Samsung.
-
