@@ -1,0 +1,59 @@
+# Bolsillo 1.1 para Xiaomi Redmi Note 13 Pro 5G · HyperOS 3
+
+Esta versión conserva el registro, las categorías, los gráficos y las copias de Bolsillo, y añade accesos rápidos de Android e instrucciones para Xiaomi. El mismo APK también sirve para Samsung.
+
+![Accesos de Bolsillo 1.1 y guía de Xiaomi](Accesos-Xiaomi.png)
+
+*Captura de un emulador Android. No es una captura de HyperOS ni una prueba en el Redmi físico.*
+
+## Instalar
+
+1. Descarga `Bolsillo-1.1.apk` desde [la versión 1.1](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.1.0). El repositorio es privado: entra con la cuenta de GitHub que tenga acceso. También puedes pasar el APK del ordenador al teléfono por USB o Quick Share.
+2. En el Redmi, abre el APK desde el gestor de archivos y sigue las indicaciones de Android.
+3. Abre Bolsillo. No necesita cuenta ni conexión para registrar gastos.
+
+Si ya tienes Bolsillo en ese teléfono, instala la actualización encima, sin desinstalar. Mantiene el mismo identificador, firma y base de datos. Es recomendable exportar una copia antes de actualizar.
+
+## Acceso desde la pantalla de inicio
+
+En **Bolsillo → Ajustes → Crear acceso en inicio**, confirma la solicitud del sistema si aparece. El acceso **Añadir gasto** abre el formulario directamente.
+
+Si el lanzador no admite esa solicitud, mantén pulsado el icono de Bolsillo y arrastra **Añadir gasto** al inicio, si aparece. También puedes colocar el icono normal de Bolsillo en la pantalla principal: abre el mismo formulario.
+
+## Acceso desde el Centro de control
+
+En **Bolsillo → Ajustes → Añadir al panel rápido**, acepta la solicitud de Android. Después, despliega el panel y pulsa **Añadir gasto**.
+
+Si MIUI o HyperOS no muestra esa solicitud, edita los botones del Centro de control y busca **Añadir gasto** entre los disponibles. La presentación y la posibilidad de añadir botones de terceros dependen de la versión del sistema. Si no aparece, usa el acceso en inicio.
+
+El botón abre el formulario incluso si habías dejado la app en el resumen. No guarda ningún gasto por sí solo. Si el dispositivo está bloqueado, puede pedirte desbloquearlo.
+
+## Doble toque trasero
+
+No se ha confirmado el doble toque trasero para la variante y versión de sistema de tu Redmi Note 13 Pro. **RegiStar y Good Lock son la opción de Samsung, no la configuración de Xiaomi.**
+
+Busca **Toque trasero** o **Back tap** en los ajustes del teléfono. Si existe y permite abrir una aplicación, selecciona Bolsillo. Si no aparece, o solo ofrece acciones del sistema, no podemos asignar Bolsillo de esa forma con esos ajustes.
+
+Los accesos al inicio y al panel rápido son alternativas incluidas en la app. Bolsillo no instala un detector de golpes ni necesita un servicio de accesibilidad para esos accesos.
+
+El teléfono indicado es el **Redmi Note 13 Pro 5G con HyperOS 3**. Aun con esa información, la disponibilidad del gesto y sus acciones debe comprobarse en los ajustes de ese dispositivo.
+
+### Alternativa opcional para el doble toque
+
+[Tap, Tap](https://github.com/KieronQuinn/TapTap) es un proyecto independiente que detecta toques traseros y puede abrir aplicaciones. Si el sistema no permite asignar Bolsillo, puedes probarlo descargándolo desde las versiones del propio proyecto, siguiendo su asistente y asignando **Double Tap Actions → Launch app → Bolsillo** (los nombres pueden variar).
+
+Necesita sensores compatibles y funcionamiento en segundo plano. Revisa los permisos que solicite y prueba su detección antes de depender del gesto: no se ha verificado su compatibilidad con este Redmi y HyperOS 3. No se incluye ni se instala con Bolsillo.
+
+## Pasar tus gastos del Samsung al Xiaomi
+
+1. En el Samsung, abre **Bolsillo → Ajustes → Guardar copia de seguridad**.
+2. Pasa el archivo JSON al Redmi.
+3. En el Redmi, abre **Bolsillo → Ajustes → Restaurar copia** y selecciona el archivo.
+
+La restauración añade los gastos que no existan y no sustituye los que ya tengan el mismo identificador. No hay sincronización automática entre móviles.
+
+## Qué se ha probado
+
+Compilación y firma Android. La versión 1.0 fue probada en un emulador y el propietario ha confirmado que funciona en su Samsung. La versión 1.1 se verifica en un emulador Android; todavía queda probar la instalación y los accesos en el Redmi físico. No se ha simulado un Xiaomi ni se garantiza un gesto que el fabricante no ofrezca.
+
+Referencia de Xiaomi sobre ajustes y accesibilidad, cuyas funciones varían según el dispositivo: [soporte oficial](https://www.mi.com/es/support/faq/details/KA-1131518/).

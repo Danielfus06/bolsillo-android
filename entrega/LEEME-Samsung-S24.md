@@ -2,7 +2,7 @@
 
 ## Instalar
 
-1. Pasa `Bolsillo-1.0.apk` al teléfono con un cable USB o Quick Share.
+1. Pasa `Bolsillo-1.1.apk` al teléfono con un cable USB o Quick Share.
 2. En el móvil, abre **Mis archivos → Descargas** (o la carpeta donde lo hayas guardado) y toca el APK.
 3. Sigue las indicaciones de Android para instalar esta app local. No está publicada en Google Play. Si Samsung bloquea la instalación, comprueba el mensaje antes de cambiar ningún ajuste.
 4. Abre **Bolsillo**. No necesita cuenta, permisos especiales ni conexión a Internet.
@@ -15,9 +15,11 @@
 4. En **Double Tap**, elige **Open app → Bolsillo**.
 5. Con el móvil desbloqueado y la pantalla encendida, da dos toques en la parte trasera. Se abrirá el formulario para añadir un gasto.
 
-Los nombres y la disponibilidad pueden variar según One UI y la región. El gesto lo reconoce RegiStar, no la app de gastos. Si falla con la funda, prueba sin ella y revisa la sensibilidad de RegiStar. El gesto físico todavía debe comprobarse en tu S24; se ha probado la app en un emulador Android.
+Los nombres y la disponibilidad pueden variar según One UI y la región. El gesto lo reconoce RegiStar, no la app de gastos. Si falla con la funda, prueba sin ella y revisa la sensibilidad de RegiStar. El propietario ha confirmado el funcionamiento de la app en su Samsung. Los cambios de la versión 1.1 se comprueban en un emulador Android.
 
 También puedes mantener pulsado el icono de Bolsillo y usar **Añadir gasto**. Si tu lanzador lo permite, arrastra ese acceso a la pantalla de inicio.
+
+La versión 1.1 también permite solicitar un acceso desde **Ajustes → Crear acceso en inicio** y un botón desde **Añadir al panel rápido**. Ambos abren el formulario. Si ya tienes la app, actualiza encima sin desinstalar para conservar los gastos.
 
 ## Registrar y consultar
 
