@@ -1,4 +1,8 @@
-# Bolsillo 1.1 para Xiaomi Redmi Note 13 Pro 5G · HyperOS 3
+# Versión 2 · Xiaomi Redmi Note 13 Pro 5G · HyperOS 3
+
+Segunda entrega del proyecto. Versión interna de Android: **1.1**. Instalador: **Bolsillo-1.1.apk**.
+
+[Descargar versión 2 · Xiaomi](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.1.0) · [Volver a las dos versiones](../README.md)
 
 Esta versión conserva el registro, las categorías, los gráficos y las copias de Bolsillo, y añade accesos rápidos de Android e instrucciones para Xiaomi. El mismo APK también sirve para Samsung.
 
