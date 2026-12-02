@@ -11,50 +11,64 @@ Tu gestor de gastos para Android: anota lo que gastas en segundos y descubre dó
 ![Sin conexión](https://img.shields.io/badge/Funciona-sin_conexión-276653?style=flat-square)
 ![Idioma](https://img.shields.io/badge/Idioma-Español-276653?style=flat-square)
 
-[**Versión 1 · Samsung**](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.0.0) · [**Versión 2 · Xiaomi**](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.1.0)
+[**Versión 1 · Samsung**](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.2.0-samsung) · [**Versión 2 · Xiaomi**](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.2.0-xiaomi)
 
 </div>
 
 ## Elige la versión para tu móvil
 
-**Un mismo proyecto, dos entregas separadas.** Cada una tiene su instalador, sus instrucciones y su código identificado por una etiqueta de GitHub.
+**Actualización 1.2 disponible para las dos entregas:** resumen mensual, anual y de todo el historial. Instala la actualización encima de tu app para conservar los gastos.
 
 | | Versión 1 · Samsung | Versión 2 · Xiaomi |
 | --- | --- | --- |
-| **Móvil de referencia** | Samsung Galaxy S24 | Xiaomi Redmi Note 13 Pro **5G**, **HyperOS 3** |
-| **Qué entrega es** | La app original, cuyo funcionamiento confirmó el propietario en Samsung. | La adaptación con instrucciones para Xiaomi y nuevos accesos rápidos Android. |
-| **Abrir rápidamente** | Doble toque trasero configurado con Good Lock / RegiStar; icono de Bolsillo y acceso directo. | Botones para crear un acceso en inicio y añadir **Añadir gasto** al panel rápido / Centro de control, según soporte de HyperOS. |
-| **Doble toque trasero** | Se configura desde RegiStar, en Samsung. | Pendiente de comprobar en el Redmi físico. La guía explica cómo revisar la opción del sistema y la alternativa opcional Tap, Tap. |
-| **Instalador** | `Bolsillo-1.0.apk` | `Bolsillo-1.1.apk` |
-| **Descarga** | [**Descargar versión 1 · Samsung**](https://github.com/Danielfus06/bolsillo-android/releases/download/v1.0.0/Bolsillo-1.0.apk) | [**Descargar versión 2 · Xiaomi**](https://github.com/Danielfus06/bolsillo-android/releases/download/v1.1.0/Bolsillo-1.1.apk) |
-| **Instrucciones** | [Guía Samsung S24](entrega/LEEME-Samsung-S24.md) | [Guía Redmi Note 13 Pro 5G / HyperOS 3](entrega/LEEME-Xiaomi-Redmi-Note-13-Pro.md) |
-| **Código de esa entrega** | [Etiqueta v1.0.0](https://github.com/Danielfus06/bolsillo-android/tree/v1.0.0) | [Etiqueta v1.1.0](https://github.com/Danielfus06/bolsillo-android/tree/v1.1.0) |
+| **Móvil de referencia** | Samsung Galaxy S24 | Redmi Note 13 Pro 5G · HyperOS 3 |
+| **Versión interna actual** | **1.2**, actualiza desde 1.0 o 1.1 | **1.2**, actualiza desde 1.1 |
+| **Nuevo en ambas** | Mes, Año y Siempre; gráficos y listado por periodo | Mes, Año y Siempre; gráficos y listado por periodo |
+| **Acceso rápido** | Good Lock / RegiStar; también inicio y panel rápido | Inicio y Centro de control, según soporte del sistema |
+| **Instalador** | `Bolsillo-Samsung-1.2.apk` | `Bolsillo-Xiaomi-1.2.apk` |
+| **Descarga** | [**Descargar para Samsung**](https://github.com/Danielfus06/bolsillo-android/releases/download/v1.2.0-samsung/Bolsillo-Samsung-1.2.apk) | [**Descargar para Xiaomi**](https://github.com/Danielfus06/bolsillo-android/releases/download/v1.2.0-xiaomi/Bolsillo-Xiaomi-1.2.apk) |
+| **Instrucciones** | [Guía Samsung S24](entrega/LEEME-Samsung-S24.md) | [Guía Xiaomi / HyperOS 3](entrega/LEEME-Xiaomi-Redmi-Note-13-Pro.md) |
+| **Código de la entrega** | [v1.2.0-samsung](https://github.com/Danielfus06/bolsillo-android/tree/v1.2.0-samsung) | [v1.2.0-xiaomi](https://github.com/Danielfus06/bolsillo-android/tree/v1.2.0-xiaomi) |
 
-**Cómo leer los números:** «versión 1» y «versión 2» identifican las dos entregas por móvil. Android muestra **1.0** en la entrega Samsung y **1.1** en la entrega Xiaomi. Se conservan los APK originales y sus firmas. La versión 2 sigue siendo compatible con Samsung, pero aquí se presenta como la entrega preparada para Xiaomi.
+**Antes de actualizar: [cómo conservar tus gastos](entrega/ACTUALIZAR-SIN-PERDER-GASTOS.md).** No desinstales. Como copia de seguridad usa JSON; el CSV no se importa en Bolsillo.
 
-El repositorio y sus descargas son **privados**: inicia sesión en GitHub con una cuenta autorizada. No necesitas una cuenta para utilizar la app una vez instalada.
+«Versión 1» y «versión 2» identifican las entregas por marca. Ambas descargan ahora la misma app **1.2**, con la misma firma y el mismo código; detecta el fabricante para mostrar su guía. Los nombres de los archivos permiten elegir la descarga por móvil. Los datos permanecen separados en cada dispositivo.
+
+Las entregas históricas se conservan: [Samsung original 1.0](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.0.0) y [Xiaomi original 1.1](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.1.0). No se han reemplazado esos APK ni sus etiquetas.
+
+El repositorio y las descargas son **privados**; inicia sesión con una cuenta autorizada. No necesitas una cuenta para usar la app instalada.
+
+## Nuevo: Año y Siempre
+
+| Periodo | Total y gráfico por categorías | Evolución y lista |
+| --- | --- | --- |
+| **Mes** | Gastos del mes seleccionado | Se conservan los últimos seis meses del gráfico y el historial mensual. |
+| **Año** | Todos los gastos del año seleccionado | Doce meses, incluidos los que no tienen gastos. Las flechas cambian de año. El listado se agrupa por meses. |
+| **Siempre** | Suma de todos los gastos guardados, sin límite de fechas | Gráfico y desglose por años; listado agrupado por año. |
+
+El selector aparece en **Resumen** y **Gastos**. El total histórico incluye los registros antiguos o restaurados: usa la fecha de cada gasto, no la fecha de instalación. Se muestran las fechas del primer y último gasto registrado. Editar o eliminar un gasto actualiza los totales.
 
 <div align="center">
-<img src="entrega/Vista-previa.png" alt="Formulario y resumen mensual compartidos por las entregas de Bolsillo" width="564">
+<img src="entrega/Vista-periodos.png" alt="Nuevos resúmenes Año y Siempre de Bolsillo" width="584">
 
-*Capturas reales del emulador con un gasto de prueba. Las apps se instalan vacías.*
+*Capturas reales del emulador con gastos ficticios. Las apps se instalan vacías; al actualizar conservan tus registros.*
 </div>
 
 ## Qué es Bolsillo
 
 Bolsillo nace de una idea sencilla: registrar un gasto debería llevar unos segundos. Abre la app, introduce el importe y el concepto, elige una categoría y confirma. El resumen mensual se actualiza al guardar.
 
-Las dos entregas comparten el registro de gastos, las categorías, los gráficos y las copias de seguridad. La **versión 1 · Samsung** conserva la experiencia original; la **versión 2 · Xiaomi** añade la guía para Redmi y los botones de configuración de accesos rápidos.
+Las dos entregas comparten el registro de gastos, las categorías, los gráficos y las copias de seguridad. Ambas incorporan las vistas anual e histórica y mantienen las guías de acceso rápido para cada marca.
 
 ## Qué puedes hacer
 
 | Función | Para qué sirve |
 | --- | --- |
-| **Accesos Android de la versión 2** | Solicitar un acceso en inicio o el botón Añadir gasto en el panel rápido. |
+| **Accesos Android** | Solicitar un acceso en inicio o el botón Añadir gasto en el panel rápido. |
 | **Registro rápido** | Añadir importe en euros, concepto, categoría y fecha, con revisión antes de guardar. |
-| **Resumen mensual** | Consultar el total gastado y cambiar de mes. |
+| **Resumen por periodo** | Consultar el total mensual, anual o histórico. |
 | **Gráfico por categorías** | Ver el reparto del gasto y el porcentaje de cada categoría. |
-| **Evolución** | Comparar los últimos seis meses respecto al mes seleccionado. |
+| **Evolución** | Comparar seis meses, los doce meses de un año o los años de todo el historial. |
 | **Historial** | Buscar por concepto, filtrar por categoría y editar o eliminar movimientos. |
 | **Copias de seguridad** | Exportar y restaurar gastos mediante archivos JSON. |
 | **Exportación CSV** | Llevar tus movimientos a una hoja de cálculo. |
@@ -78,14 +92,14 @@ flowchart LR
 
 ## Instalar en tu móvil
 
-1. Elige arriba tu entrega: **versión 1 · Samsung** (`Bolsillo-1.0.apk`) o **versión 2 · Xiaomi** (`Bolsillo-1.1.apk`).
-2. Si lo has descargado en el ordenador, pásalo al móvil mediante Quick Share o USB.
-3. Abre el archivo desde **Mis archivos** y sigue las indicaciones de Android.
-4. Abre **Bolsillo** y registra tu primer gasto.
+1. En tu app actual, guarda una copia desde **Ajustes → Guardar copia de seguridad** (JSON).
+2. Descarga el APK **1.2** de tu marca en la tabla de arriba y pásalo al móvil.
+3. Abre el APK y elige **Actualizar**, sin desinstalar ni borrar datos.
+4. Abre Bolsillo y comprueba tus gastos. En **Resumen → Siempre** puedes ver el total acumulado.
 
-Es una instalación mediante APK; la app no está publicada en Google Play. Sigue la guía de tu marca para configurar el acceso rápido y las copias de seguridad.
+Normalmente no necesitas importar nada: la actualización conserva la base de datos. **Restaurar copia** sirve para recuperar el JSON si cambias de teléfono o necesitas recuperar una copia. El CSV sirve para hojas de cálculo y no se puede restaurar en Bolsillo.
 
-**Actualizaciones:** ambas entregas comparten el identificador de aplicación y la firma. Si pasas de la versión 1 a la versión 2 en el mismo móvil, instala encima, sin desinstalar, para conservar los gastos. Android puede impedir instalar el APK 1.0 sobre el 1.1 por ser anterior. No desinstales para cambiar de entrega sin guardar antes una copia JSON. Para pasar gastos entre teléfonos, exporta la copia en uno y restáurala en el otro; no hay sincronización automática.
+Si Android rechaza la actualización, no desinstales para forzarla: conserva la copia y comprueba el mensaje. Consulta la [guía de actualización](entrega/ACTUALIZAR-SIN-PERDER-GASTOS.md).
 
 ## Tus datos se quedan contigo
 
@@ -99,11 +113,11 @@ Es una instalación mediante APK; la app no está publicada en Google Play. Sigu
 
 ## Estado del proyecto
 
-**Dos entregas disponibles:** versión 1 · Samsung (app 1.0) y versión 2 · Xiaomi (app 1.1), ambas con interfaz en español, moneda EUR y categorías fijas. Compatible con Android 8 o posterior y compilada contra Android API 35.
+**Dos entregas actualizadas:** versión 1 · Samsung y versión 2 · Xiaomi, ambas con app **1.2**, interfaz en español, moneda EUR y categorías fijas. Compatible con Android 8 o posterior y compilada contra Android API 35.
 
 Se han comprobado en un emulador Android el registro, la confirmación, los gráficos, la persistencia tras cerrar la app, la edición sin duplicados, la eliminación y la exportación/restauración JSON. También hay pruebas de importes y precisión en céntimos.
 
-El propietario ha confirmado que la app funciona en su Samsung. La versión 2 · Xiaomi (app 1.1) se ha probado en un emulador Android: queda verificar la instalación y los accesos en el Redmi Note 13 Pro físico. No se afirma compatibilidad del doble toque trasero con ese modelo ni con todos los teléfonos Android.
+El propietario ha confirmado que la app funciona en su Samsung. Las actualizaciones se prueban en un emulador Android: queda verificar la instalación y los accesos en el Redmi Note 13 Pro físico. No se afirma compatibilidad del doble toque trasero con ese modelo ni con todos los teléfonos Android.
 
 ## Compilar el proyecto
 
@@ -111,7 +125,7 @@ El proyecto usa Java y las herramientas del Android SDK directamente, sin Gradle
 
 Necesitas Windows, PowerShell, un JDK compatible, Android SDK Build Tools **35.0.0** y la plataforma **android-35**. El script utiliza el JDK incluido en Android Studio.
 
-La rama `main` contiene el código más reciente y la documentación de ambas entregas. Para reproducir una entrega concreta, usa su etiqueta: `v1.0.0` para Samsung o `v1.1.0` para Xiaomi.
+La rama `main` contiene el código más reciente y la documentación de ambas entregas. Para reproducir una entrega concreta, usa su etiqueta: `v1.2.0-samsung` para Samsung o `v1.2.0-xiaomi` para Xiaomi; las etiquetas anteriores conservan el código original.
 
 1. Clona el repositorio.
 2. Ajusta las variables `$sdk` y `$jdk` al principio de `build.ps1` a las rutas de tu equipo.
@@ -121,7 +135,7 @@ La rama `main` contiene el código más reciente y la documentación de ambas en
 .\build.ps1
 ```
 
-Desde `main` o la etiqueta `v1.1.0`, el APK se genera en `entrega/Bolsillo-1.1.apk`. La etiqueta `v1.0.0` genera `entrega/Bolsillo-1.0.apk`. En la primera compilación se crea una clave local en `.private/`. Esa carpeta está excluida de Git: consérvala de forma privada para poder firmar futuras actualizaciones con la misma clave. Una compilación con otra clave no puede actualizar directamente la aplicación ya instalada desde las versiones de este repositorio.
+El script genera `entrega/Bolsillo-1.2.apk` y dos copias idénticas con nombre por marca: `Bolsillo-Samsung-1.2.apk` y `Bolsillo-Xiaomi-1.2.apk`. En la primera compilación se crea una clave local en `.private/`. Esa carpeta está excluida de Git: consérvala de forma privada para poder firmar futuras actualizaciones con la misma clave. Una compilación con otra clave no puede actualizar directamente la aplicación ya instalada desde las versiones de este repositorio.
 
 ## Estructura
 
@@ -134,6 +148,7 @@ app/
     AddExpenseTileService.java Botón de acceso desde ajustes rápidos
     ExpenseDb.java             Almacenamiento SQLite
     Money.java                 Validación y formato de importes
+    PeriodTotals.java          Totales por mes, año e historial completo
 entrega/                       Guía y capturas; APK disponible en Releases
 tests/                         Pruebas de importes y flujo Android
 build.ps1                      Compilación y firma local
@@ -145,13 +160,18 @@ AGENTS.md                      Instrucciones de mantenimiento del proyecto
 Las comprobaciones de importes se ejecutan automáticamente en GitHub con cada push y pull request. Para ejecutarlas localmente con un JDK en el PATH:
 
 ```shell
-javac -encoding UTF-8 -d build/tests app/src/es/bolsillo/app/Money.java tests/MoneyTest.java
+javac -encoding UTF-8 -d build/tests app/src/es/bolsillo/app/Money.java app/src/es/bolsillo/app/PeriodTotals.java tests/MoneyTest.java tests/PeriodTotalsTest.java
 java -cp build/tests MoneyTest
+java -cp build/tests PeriodTotalsTest
 ```
 
 `tests/android_flow.py` prueba la interacción real en `emulator-5554`. Requiere Python, ADB y la app instalada. Ajusta la ruta de ADB del script y úsalo únicamente con un emulador de pruebas vacío: crea, edita y elimina un gasto ficticio.
 
 `tests/android_access.py` comprueba el acceso del panel y la conservación de un formulario sin guardar en el emulador, con el botón previamente añadido. También se verificó manualmente el acceso fijado en la pantalla de inicio y la conservación del gasto de prueba al actualizar desde 1.0.
+
+Las pruebas de periodos cubren cambios de año, meses vacíos, años bisiestos, céntimos, grandes acumulados y gastos antiguos restaurados.
+
+`tests/android_periods.py` comprueba Mes, Año y Siempre, navegación por años, búsqueda del historial y conservación del periodo al girar la pantalla. Requiere un emulador de pruebas fechado en diciembre de 2026 y los seis registros ficticios descritos al comienzo del archivo. Se comprobó también que actualizar desde las entregas 1.0 y 1.1 conserva los gastos, sin desinstalar. Estas comprobaciones se realizaron en emulador, no en los teléfonos físicos.
 
 ## Inspiración
 

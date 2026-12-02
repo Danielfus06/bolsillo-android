@@ -1,12 +1,18 @@
 # Versión 1 · Samsung Galaxy S24
 
-Entrega original de Bolsillo. Versión interna de Android: **1.0**. Instalador: **Bolsillo-1.0.apk**.
+Entrega Samsung actualizada. Versión interna de Android: **1.2**. Instalador: **Bolsillo-Samsung-1.2.apk**.
 
-[Descargar versión 1 · Samsung](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.0.0) · [Volver a las dos versiones](../README.md)
+[Descargar versión 1 · Samsung](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.2.0-samsung) · [Volver a las dos versiones](../README.md)
+
+## Actualizar sin perder tus gastos
+
+Guarda una copia **JSON** desde Ajustes y luego instala este APK **encima**, sin desinstalar ni borrar datos. No necesitas importar el CSV. Consulta la [guía de actualización](ACTUALIZAR-SIN-PERDER-GASTOS.md).
+
+En **Resumen** y **Gastos**, elige **Mes**, **Año** o **Siempre**. «Año» agrupa doce meses y «Siempre» suma todos los registros, incluidos los restaurados.
 
 ## Instalar
 
-1. Pasa `Bolsillo-1.0.apk` al teléfono con un cable USB o Quick Share.
+1. Pasa `Bolsillo-Samsung-1.2.apk` al teléfono con un cable USB o Quick Share.
 2. En el móvil, abre **Mis archivos → Descargas** (o la carpeta donde lo hayas guardado) y toca el APK.
 3. Sigue las indicaciones de Android para instalar esta app local. No está publicada en Google Play. Si Samsung bloquea la instalación, comprueba el mensaje antes de cambiar ningún ajuste.
 4. Abre **Bolsillo**. No necesita cuenta, permisos especiales ni conexión a Internet.
@@ -26,8 +32,8 @@ También puedes mantener pulsado el icono de Bolsillo y usar **Añadir gasto**. 
 ## Registrar y consultar
 
 - **Añadir:** importe en euros, concepto, categoría y fecha. Acepta coma o punto decimal. Toca **Revisar gasto** y después **Guardar**.
-- **Resumen:** total del mes, gráfico circular por categorías y evolución de los últimos seis meses. Las flechas cambian el mes.
-- **Gastos:** historial del mes con búsqueda y filtro por categoría. Toca cualquier gasto para editarlo o eliminarlo.
+- **Resumen:** selector Mes / Año / Siempre, total y categorías del periodo, seis meses de evolución, doce meses del año o desglose histórico por años. Las flechas cambian el mes o el año.
+- **Gastos:** historial del mes, año o completo, con búsqueda y filtro por categoría. Toca cualquier gasto para editarlo o eliminarlo.
 - **Ajustes:** instrucciones del gesto, copia de seguridad, restauración y exportación CSV.
 
 La app empieza vacía. Las imágenes de prueba muestran datos ficticios que no vienen en el instalador. Las nueve categorías son fijas en esta versión.

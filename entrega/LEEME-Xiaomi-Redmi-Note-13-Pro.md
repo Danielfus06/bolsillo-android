@@ -1,8 +1,8 @@
 # Versión 2 · Xiaomi Redmi Note 13 Pro 5G · HyperOS 3
 
-Segunda entrega del proyecto. Versión interna de Android: **1.1**. Instalador: **Bolsillo-1.1.apk**.
+Entrega Xiaomi actualizada. Versión interna de Android: **1.2**. Instalador: **Bolsillo-Xiaomi-1.2.apk**.
 
-[Descargar versión 2 · Xiaomi](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.1.0) · [Volver a las dos versiones](../README.md)
+[Descargar versión 2 · Xiaomi](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.2.0-xiaomi) · [Volver a las dos versiones](../README.md)
 
 Esta versión conserva el registro, las categorías, los gráficos y las copias de Bolsillo, y añade accesos rápidos de Android e instrucciones para Xiaomi. El mismo APK también sirve para Samsung.
 
@@ -10,9 +10,15 @@ Esta versión conserva el registro, las categorías, los gráficos y las copias 
 
 *Captura de un emulador Android. No es una captura de HyperOS ni una prueba en el Redmi físico.*
 
+## Actualizar sin perder tus gastos
+
+Guarda una copia **JSON** desde Ajustes y luego instala este APK **encima**, sin desinstalar ni borrar datos. No necesitas importar el CSV. Consulta la [guía de actualización](ACTUALIZAR-SIN-PERDER-GASTOS.md).
+
+En **Resumen** y **Gastos**, elige **Mes**, **Año** o **Siempre**. «Año» agrupa doce meses y «Siempre» suma todos los registros, incluidos los restaurados.
+
 ## Instalar
 
-1. Descarga `Bolsillo-1.1.apk` desde [la versión 1.1](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.1.0). El repositorio es privado: entra con la cuenta de GitHub que tenga acceso. También puedes pasar el APK del ordenador al teléfono por USB o Quick Share.
+1. Descarga `Bolsillo-Xiaomi-1.2.apk` desde [la actualización 1.2](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.2.0-xiaomi). El repositorio es privado: entra con la cuenta de GitHub que tenga acceso. También puedes pasar el APK del ordenador al teléfono por USB o Quick Share.
 2. En el Redmi, abre el APK desde el gestor de archivos y sigue las indicaciones de Android.
 3. Abre Bolsillo. No necesita cuenta ni conexión para registrar gastos.
 
@@ -58,6 +64,6 @@ La restauración añade los gastos que no existan y no sustituye los que ya teng
 
 ## Qué se ha probado
 
-Compilación y firma Android. La versión 1.0 fue probada en un emulador y el propietario ha confirmado que funciona en su Samsung. La versión 1.1 se verifica en un emulador Android; todavía queda probar la instalación y los accesos en el Redmi físico. No se ha simulado un Xiaomi ni se garantiza un gesto que el fabricante no ofrezca.
+Compilación y firma Android. La versión 1.0 fue probada en un emulador y el propietario ha confirmado que funciona en su Samsung. La actualización 1.2 se verifica en un emulador Android; todavía queda probar la instalación y los accesos en el Redmi físico. No se ha simulado un Xiaomi ni se garantiza un gesto que el fabricante no ofrezca.
 
 Referencia de Xiaomi sobre ajustes y accesibilidad, cuyas funciones varían según el dispositivo: [soporte oficial](https://www.mi.com/es/support/faq/details/KA-1131518/).

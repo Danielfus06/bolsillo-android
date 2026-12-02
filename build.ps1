@@ -36,3 +36,6 @@ Check
 & "$jdk/bin/java.exe" -jar "$bt/lib/apksigner.jar" verify --verbose $apkPath
 Check
 Get-FileHash $apkPath -Algorithm SHA256
+# Two explicit downloads share the same tested app and signing identity.
+Copy-Item $apkPath "entrega/Bolsillo-Samsung-$appVersion.apk" -Force
+Copy-Item $apkPath "entrega/Bolsillo-Xiaomi-$appVersion.apk" -Force

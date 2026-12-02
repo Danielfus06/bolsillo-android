@@ -16,6 +16,8 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Compilar pruebas
-        run: javac -encoding UTF-8 -d build/tests app/src/es/bolsillo/app/Money.java tests/MoneyTest.java
+        run: javac -encoding UTF-8 -d build/tests app/src/es/bolsillo/app/Money.java app/src/es/bolsillo/app/PeriodTotals.java tests/MoneyTest.java tests/PeriodTotalsTest.java
       - name: Validar importes
         run: java -cp build/tests MoneyTest
+      - name: Validar resumen mensual, anual e histórico
+        run: java -cp build/tests PeriodTotalsTest

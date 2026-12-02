@@ -4,14 +4,22 @@ ADB=r'C:\Users\danie\AppData\Local\Android\Sdk\platform-tools\adb.exe'
 def adb(*args):
  return subprocess.check_output([ADB,'-s','emulator-5554',*args],text=True,encoding='utf-8',errors='replace')
 def tree():
- adb('shell','uiautomator','dump','/sdcard/flow.xml')
- return ET.fromstring(adb('shell','cat','/sdcard/flow.xml'))
+ for _ in range(4):
+  result=adb('shell','uiautomator','dump','/sdcard/flow.xml')
+  if 'dumped to' in result:
+   return ET.fromstring(adb('shell','cat','/sdcard/flow.xml'))
+  time.sleep(1)
+ raise AssertionError('No fresh UI snapshot; refusing to reuse stale coordinates')
 def click(label):
- nodes=list(tree().iter('node'))
- match=next((n for n in nodes if n.get('text','').casefold()==label.casefold() or n.get('content-desc')==label),None)
+ match=None
+ for _ in range(4):
+  nodes=list(tree().iter('node'))
+  match=next((n for n in nodes if n.get('text','').casefold()==label.casefold() or n.get('content-desc')==label),None)
+  if match is not None:break
+  time.sleep(1)
  if match is None: raise AssertionError('Missing: '+label+' / '+str([n.get('text') for n in nodes]))
  x1,y1,x2,y2=map(int,re.findall(r'\d+',match.get('bounds')))
- adb('shell','input','tap',str((x1+x2)//2),str((y1+y2)//2));time.sleep(.4)
+ adb('shell','input','tap',str((x1+x2)//2),str((y1+y2)//2));time.sleep(.8)
 def type_in(label,value):
  click(label);adb('shell','input','text',value);adb('shell','input','keyevent','4');time.sleep(.3)
 def assert_text(value):

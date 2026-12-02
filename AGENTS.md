@@ -29,6 +29,13 @@ El propietario ha pedido expresamente el 18 de noviembre de 2026 que este proyec
 El propietario pidió el 23 de noviembre de 2026 presentar dos versiones separadas: **versión 1 · Samsung** y **versión 2 · Xiaomi**.
 
 - Conservar la entrega Samsung original en `v1.0.0`, con `Bolsillo-1.0.apk`, y la entrega Xiaomi en `v1.1.0`, con `Bolsillo-1.1.apk`.
-- «1» y «2» son las denominaciones de las entregas; los números internos Android siguen siendo 1.0 y 1.1. No afirmar que el APK Xiaomi tiene versión interna 2.0.
+- «1» y «2» son las denominaciones de las entregas; los números internos de las entregas históricas son 1.0 y 1.1. No afirmar que el APK Xiaomi tiene versión interna 2.0.
 - Mantener una tabla comparativa y descargas explícitas por marca al principio del README. No sustituirlas por un único enlace a la última versión.
 - No reemplazar APK históricos ni mover etiquetas publicadas. Para cambios funcionales, crear una nueva entrega versionada y actualizar los enlaces de la marca correspondiente.
+
+## Actualización 1.2 para ambas marcas
+
+- Las entregas vigentes son `v1.2.0-samsung` y `v1.2.0-xiaomi`, ambas con versionName 1.2 y versionCode 3. Comparten código, firma y APK; los archivos de descarga llevan el nombre de la marca.
+- Mantener la base de datos y el identificador `es.bolsillo.app` para permitir actualizar encima sin perder gastos. No cambiar las claves de firma.
+- Las copias restaurables son JSON. No indicar que el CSV se puede importar mientras la app no ofrezca esa función.
+- El histórico «Siempre» incluye todos los registros guardados/restaurados y se basa en sus fechas, no en la fecha de instalación.
