@@ -1,6 +1,6 @@
 # Actualizar Bolsillo sin perder tus gastos
 
-**No desinstales la app ni borres sus datos.** Las actualizaciones 1.2 y 1.3 conservan el mismo identificador y firma que las versiones anteriores, y conservan la base de datos local.
+**No desinstales la app ni borres sus datos.** Las actualizaciones 1.2 y 1.4 conservan el mismo identificador y firma que las versiones anteriores, y conservan la base de datos local.
 
 ## Pasos recomendados
 
@@ -8,9 +8,9 @@
 2. Guarda el archivo `.json` en una carpeta que puedas encontrar. Puedes copiarlo también al ordenador. Este archivo contiene los datos de tus gastos.
 3. Descarga el APK actual de tu marca desde el mismo repositorio:
    - [Samsung](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.2.0-samsung): `Bolsillo-Samsung-1.2.apk`.
-   - [Xiaomi](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.3.0-xiaomi): `Bolsillo-Xiaomi-1.3.apk`.
+   - [Xiaomi](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.4.0-xiaomi): `Bolsillo-Xiaomi-1.4.apk`.
 4. Abre el APK en el móvil y acepta **Actualizar**. No desinstales antes la versión anterior.
-5. Abre Bolsillo y comprueba **Resumen → Siempre** y **Gastos → Siempre**. Deberías encontrar los registros que ya tenías.
+5. Abre Bolsillo y comprueba **Resumen → Siempre** y **Movimientos → Siempre** (en Samsung 1.2, **Gastos → Siempre**). Deberías encontrar los registros que ya tenías.
 
 **Normalmente no tendrás que importar nada.** Android conserva los datos de la app cuando se instala una actualización compatible encima. La copia JSON es un respaldo adicional y también sirve si cambias de teléfono.
 
@@ -35,8 +35,12 @@ Si la actualización falla, **no desinstales para resolverlo**: conserva la app 
 - **Año:** total del año elegido, gráfico por categorías y desglose de enero a diciembre; usa las flechas para cambiar de año.
 - **Siempre:** suma de todos tus gastos registrados y desglose por años. Incluye los datos antiguos y los restaurados, aunque su fecha sea anterior a la instalación actual.
 
-Las mismas opciones están en el listado **Gastos**, con búsqueda y filtro por categoría. «Siempre» representa los gastos que has guardado en Bolsillo; no depende de la fecha en que descargaste la app.
+Las mismas opciones están en el listado **Movimientos** de Xiaomi 1.4 (**Gastos** en Samsung 1.2), con búsqueda y filtro por categoría. «Siempre» representa los gastos que has guardado en Bolsillo; no depende de la fecha en que descargaste la app.
 
-## Compartir desde Xiaomi 1.3
+## Compartir desde Xiaomi 1.4
 
 Actualizar no sube tus datos por sí solo. La incorporación al historial común se confirma después de iniciar sesión desde Ajustes. Usa la misma cuenta en ambos móviles y sigue la [guía de gastos compartidos](COMPARTIR-GASTOS.md). No importes la copia JSON si tus gastos ya aparecen tras actualizar.
+
+## Ingresos y balance
+
+La actualización 1.4 añade ingresos y balance a Mes, Año y Siempre. Consulta la [guía de ingresos](INGRESOS-Y-BALANCE.md) para actualizar Supabase, instalar en los dos móviles y conservar el historial. En Resumen puedes elegir Balance, Gastos o Ingresos; el listado se llama Movimientos.

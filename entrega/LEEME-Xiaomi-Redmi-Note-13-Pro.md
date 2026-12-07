@@ -1,8 +1,8 @@
 # Versión 2 · Xiaomi Redmi Note 13 Pro 5G · HyperOS 3
 
-Entrega Xiaomi actualizada. Versión interna de Android: **1.3**. Instalador: **Bolsillo-Xiaomi-1.3.apk**.
+Entrega Xiaomi actualizada. Versión interna de Android: **1.4**. Instalador: **Bolsillo-Xiaomi-1.4.apk**.
 
-[Descargar versión 2 · Xiaomi](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.3.0-xiaomi) · [Volver a las dos versiones](../README.md)
+[Descargar versión 2 · Xiaomi](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.4.0-xiaomi) · [Volver a las dos versiones](../README.md)
 
 Esta versión conserva el registro, las categorías, los gráficos, las copias y los accesos rápidos de Bolsillo, y añade el historial compartido mediante Supabase. La entrega Samsung 1.2 se mantiene separada en la portada del proyecto.
 
@@ -18,7 +18,7 @@ En **Resumen** y **Gastos**, elige **Mes**, **Año** o **Siempre**. «Año» agr
 
 ## Instalar
 
-1. Descarga `Bolsillo-Xiaomi-1.3.apk` desde [la actualización 1.3](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.3.0-xiaomi). También puedes pasar el APK del ordenador al teléfono por USB o Quick Share.
+1. Descarga `Bolsillo-Xiaomi-1.4.apk` desde [la actualización 1.4](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.4.0-xiaomi). También puedes pasar el APK del ordenador al teléfono por USB o Quick Share.
 2. En el Redmi, abre el APK desde el gestor de archivos y sigue las indicaciones de Android.
 3. Abre Bolsillo. No necesita cuenta ni conexión para registrar gastos.
 
@@ -26,7 +26,7 @@ Si ya tienes Bolsillo en ese teléfono, instala la actualización encima, sin de
 
 ## Compartir todos los gastos entre dos móviles
 
-En cada teléfono, abre **Ajustes → Conectar cuenta común**, entra con el mismo correo y contraseña de Bolsillo y confirma **Compartir gastos**. Espera al estado **Sincronizado**. Se conservan y se incorporan los gastos existentes. La cuenta es distinta del acceso de administración de Supabase.
+En cada teléfono, abre **Ajustes → Conectar cuenta común**, entra con el mismo correo y contraseña de Bolsillo y confirma **Compartir historial**. Espera al estado **Sincronizado**. Se conservan y se incorporan los gastos existentes. La cuenta es distinta del acceso de administración de Supabase.
 
 Con Internet y la app abierta, el historial se comprueba cada ocho segundos. Los cambios sin conexión se envían al recuperar Internet con la app abierta o al reabrirla. Consulta la [guía de gastos compartidos](COMPARTIR-GASTOS.md) para conflictos, copias y cierre de sesión.
 
@@ -70,6 +70,10 @@ La restauración añade los gastos que no existan y no sustituye los que ya teng
 
 ## Qué se ha probado
 
-Compilación y firma Android. La versión 1.0 fue probada en un emulador y el propietario ha confirmado que funciona en su Samsung. La actualización 1.3 se verifica en un emulador Android; todavía queda probar la instalación y los accesos en el Redmi físico. No se ha simulado un Xiaomi ni se garantiza un gesto que el fabricante no ofrezca.
+Compilación y firma Android. La versión 1.0 fue probada en un emulador y el propietario ha confirmado que funciona en su Samsung. La actualización 1.4 se verifica en un emulador Android; todavía queda probar la instalación y los accesos en el Redmi físico. No se ha simulado un Xiaomi ni se garantiza un gesto que el fabricante no ofrezca.
 
 Referencia de Xiaomi sobre ajustes y accesibilidad, cuyas funciones varían según el dispositivo: [soporte oficial](https://www.mi.com/es/support/faq/details/KA-1131518/).
+
+## Ingresos y balance
+
+La actualización 1.4 añade ingresos y balance a Mes, Año y Siempre. Consulta la [guía de ingresos](INGRESOS-Y-BALANCE.md) para actualizar Supabase, instalar en los dos móviles y conservar el historial. En Resumen puedes elegir Balance, Gastos o Ingresos; el listado se llama Movimientos.

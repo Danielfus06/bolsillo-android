@@ -16,7 +16,10 @@ public class SyncInstrumentation extends Instrumentation {
  void check(boolean yes,String message){if(!yes)throw new AssertionError(message);checks++;}
  ExpenseDb.Entry e(String id,String name,long cents){return new ExpenseDb.Entry(id,name,cents,0,"2026-12-07");}
  JSONObject rpc(JSONArray ops)throws Exception{
-  HttpURLConnection c=(HttpURLConnection)new URL("http://127.0.0.1:18765/rest/v1/rpc/bolsillo_sync").openConnection();
+  return rpc(ops,false);
+ }
+ JSONObject rpc(JSONArray ops,boolean legacy)throws Exception{
+  HttpURLConnection c=(HttpURLConnection)new URL("http://127.0.0.1:18765/rest/v1/rpc/bolsillo_sync"+(legacy?"":"_v2")).openConnection();
   c.setConnectTimeout(10000);c.setReadTimeout(15000);c.setRequestMethod("POST");c.setDoOutput(true);c.setRequestProperty("Authorization","Bearer test-access");c.setRequestProperty("Content-Type","application/json");
   try{try(OutputStream out=c.getOutputStream()){out.write(new JSONObject().put("p_operations",ops).toString().getBytes("UTF-8"));}
    if(c.getResponseCode()!=200)throw new IOException("HTTP "+c.getResponseCode());ByteArrayOutputStream data=new ByteArrayOutputStream();try(InputStream in=c.getInputStream()){byte[] b=new byte[4096];int n;while((n=in.read(b))!=-1)data.write(b,0,n);}return new JSONObject(data.toString("UTF-8"));
@@ -54,8 +57,39 @@ public class SyncInstrumentation extends Instrumentation {
    // A draft's original revision is retained even if a background pull advances it.
    long viewed=a.version(duplicate);b.save(e(duplicate,"Cambio mientras A tiene formulario",1300));push(b);pull(a);
    a.save(e(duplicate,"Formulario antiguo",1400),viewed);push(a);check(a.conflicts()==1,"stale open draft conflicts instead of silently overwriting");a.resolve(duplicate,false);
+   String salary=UUID.randomUUID().toString();a.save(new ExpenseDb.Entry(salary,"Nómina prueba",100000,0,"2026-12-07","income"));push(a);pull(b);
+   check(b.remote(salary).getString("kind").equals("income"),"income synchronizes with its type");
+   check(b.all().stream().anyMatch(x->x.id.equals(salary)&&x.kind.equals("income")&&x.cents==100000),"SQLite preserves income and amount");
+   String backup=BackupCodec.encode(b.all());java.util.ArrayList<ExpenseDb.Entry> restored=BackupCodec.decode(backup);
+   check(restored.stream().anyMatch(x->x.id.equals(salary)&&x.kind.equals("income")),"v2 backup preserves income kind");
+   JSONObject legacyRow=ExpenseDb.json(e(UUID.randomUUID().toString(),"Copia antigua",123),false);legacyRow.remove("kind");
+   String legacyBackup=new JSONObject().put("app","Bolsillo").put("version",1).put("currency","EUR").put("expenses",new JSONArray().put(legacyRow)).toString();
+   check(BackupCodec.decode(legacyBackup).get(0).kind.equals("expense"),"v1 JSON imports as expense");
+   boolean invalid=false;try{BackupCodec.decode(new JSONObject(backup).put("version",99).toString());}catch(Exception expected){invalid=true;}check(invalid,"unknown backup version rejected");
+   b.save(new ExpenseDb.Entry(salary,"Nómina editada",110000,0,"2026-12-07","income"));push(b);pull(a);check(a.remote(salary).getLong("cents")==110000,"income edits synchronize");
+   b.delete(salary);push(b);pull(a);check(a.remote(salary).getBoolean("deleted"),"income deletion synchronizes");
+   // Upgrade the actual 1.3 schema with an in-flight legacy operation.
+   c.deleteDatabase("sync-test-upgrade.db");SQLiteDatabase v2=c.openOrCreateDatabase("sync-test-upgrade.db",0,null);
+   v2.execSQL("CREATE TABLE expenses(id TEXT PRIMARY KEY,concept TEXT NOT NULL,cents INTEGER NOT NULL,category INTEGER NOT NULL,date TEXT NOT NULL)");
+   v2.execSQL("CREATE TABLE sync_meta(k TEXT PRIMARY KEY,v TEXT NOT NULL)");
+   v2.execSQL("CREATE TABLE sync_remote(id TEXT PRIMARY KEY,payload TEXT NOT NULL)");
+   v2.execSQL("CREATE TABLE sync_dirty(id TEXT PRIMARY KEY,payload TEXT NOT NULL,generation TEXT NOT NULL,conflict INTEGER NOT NULL DEFAULT 0)");
+   v2.execSQL("CREATE TABLE sync_outbox(op_id TEXT PRIMARY KEY,id TEXT NOT NULL UNIQUE,payload TEXT NOT NULL,generation TEXT NOT NULL)");
+   String pendingId=UUID.randomUUID().toString(),operationId=UUID.randomUUID().toString();JSONObject pending=ExpenseDb.json(e(pendingId,"Pendiente de 1.3",777),false);pending.remove("kind");
+   JSONObject oldOperation=new JSONObject(pending.toString()).put("op_id",operationId).put("base_version",0);
+   v2.execSQL("INSERT INTO expenses VALUES (?,?,777,0,'2026-12-07')",new Object[]{pendingId,"Pendiente de 1.3"});
+   v2.execSQL("INSERT INTO sync_meta VALUES ('owner',?)",new Object[]{owner});v2.execSQL("INSERT INTO sync_meta VALUES ('email','prueba@example.invalid')");
+   v2.execSQL("INSERT INTO sync_dirty VALUES (?,?,'generation-old',0)",new Object[]{pendingId,pending.put("_base_version",0).toString()});
+   v2.execSQL("INSERT INTO sync_outbox VALUES (?,?,?,'generation-old')",new Object[]{operationId,pendingId,oldOperation.toString()});v2.setVersion(2);v2.close();
+   rpc(new JSONArray().put(oldOperation),true); // Server received it before updating, response lost.
+   ExpenseDb upgraded=new ExpenseDb(c,"sync-test-upgrade.db");try{
+    check(upgraded.owner().equals(owner)&&upgraded.pending()==1,"schema 2 migration preserves account and pending queue");
+    check(upgraded.all().get(0).kind.equals("expense"),"schema 2 existing record becomes expense");
+    check(upgraded.batch().getJSONObject(0).toString().equals(oldOperation.toString()),"legacy in-flight payload remains unchanged");
+    push(upgraded);check(upgraded.pending()==0&&upgraded.remote(pendingId).getLong("version")==1,"legacy retry after upgrade does not duplicate");
+   }finally{upgraded.close();c.deleteDatabase("sync-test-upgrade.db");}
    boolean denied=false;try{b.bind(UUID.randomUUID().toString(),"otra@example.invalid");}catch(IllegalStateException expected){denied=true;}check(denied,"cannot mix accounts");
-   denied=false;try{b.apply(new JSONObject().put("protocol",1).put("owner_id",UUID.randomUUID().toString()).put("expenses",new JSONArray()).put("receipts",new JSONArray()));}catch(IllegalStateException expected){denied=true;}check(denied,"reject another owner's response");
+   denied=false;try{b.apply(new JSONObject().put("protocol",2).put("owner_id",UUID.randomUUID().toString()).put("expenses",new JSONArray()).put("receipts",new JSONArray()));}catch(IllegalStateException expected){denied=true;}check(denied,"reject another owner's response");
    result.putString("stream","PASS: "+checks+" Android checks (migration, two stores, HTTP, retries, offline, conflicts, deletion, account isolation)\n");finish(-1,result);
   }catch(Throwable e){result.putString("stream","FAIL: "+e.toString()+"\n"+android.util.Log.getStackTraceString(e));finish(0,result);}
   finally{if(a!=null)a.close();if(b!=null)b.close();c.deleteDatabase("sync-test-a.db");c.deleteDatabase("sync-test-b.db");}

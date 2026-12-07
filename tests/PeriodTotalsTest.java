@@ -21,6 +21,26 @@ public class PeriodTotalsTest {
   PeriodTotals empty=new PeriodTotals(2,YearMonth.now(),1);eq(empty.total,0);eq(empty.buckets.size(),0);ok(empty.first==null);
   PeriodTotals large=new PeriodTotals(2,YearMonth.now(),1);for(int i=0;i<5;i++)large.add("2020-01-01",999999999L,0);eq(large.total,4999999995L);
   PeriodTotals otherAnchor=new PeriodTotals(2,YearMonth.of(1900,1),3);for(int i=dates.length-1;i>=0;i--)otherAnchor.add(dates[i],money[i],i%3);eq(otherAnchor.total,all.total);ok(otherAnchor.buckets.equals(all.buckets));
-  System.out.println("PASS: month/year/all totals, year boundaries, empty months, leap day, categories, large totals, restored older records");
+  PeriodTotals balanceMonth=new PeriodTotals(0,YearMonth.of(2026,1),9);
+  PeriodTotals balanceYear=new PeriodTotals(1,YearMonth.of(2026,1),9);
+  PeriodTotals balanceAll=new PeriodTotals(2,YearMonth.of(2026,1),9);
+  for(PeriodTotals t:new PeriodTotals[]{balanceMonth,balanceYear,balanceAll}){
+   t.add("2026-01-03",100000,0,true);t.add("2026-01-04",10000,0,false);
+   t.add("2025-12-01",50000,1,true);t.add("2025-12-02",60000,1,false);
+   t.add("2026-03-01",20000,2,true);t.add("2026-03-02",30000,2,false);
+  }
+  eq(balanceMonth.income,100000);eq(balanceMonth.total,10000);eq(balanceMonth.balance(),90000);
+  eq(balanceMonth.incomeCount,1);eq(balanceMonth.count,1);eq(balanceMonth.incomeCategories[0],100000);
+  eq(balanceMonth.incomeBuckets.get("2025-12"),50000);eq(balanceMonth.buckets.get("2025-12"),60000);
+  eq(balanceYear.income,120000);eq(balanceYear.total,40000);eq(balanceYear.balance(),80000);
+  eq(balanceYear.incomeBuckets.get("2026-02"),0);eq(balanceYear.buckets.size(),12);
+  eq(balanceAll.income,170000);eq(balanceAll.total,100000);eq(balanceAll.balance(),70000);
+  eq(balanceAll.incomeBuckets.get("2025")-balanceAll.buckets.get("2025"),-10000);
+  PeriodTotals salaryOnly=new PeriodTotals(2,YearMonth.now(),9);salaryOnly.add("2020-02-29",1,5,true);
+  eq(salaryOnly.balance(),1);eq(salaryOnly.buckets.get("2020"),0);eq(salaryOnly.incomeBuckets.get("2020"),1);
+  PeriodTotals spentOnly=new PeriodTotals(0,YearMonth.of(2026,1),9);spentOnly.add("2026-01-01",100,8);eq(spentOnly.balance(),-100);
+  eq(new PeriodTotals(1,YearMonth.now(),9).balance(),0);
+  large.add("2020-01-01",999999999L,0,true);eq(large.balance(),-3999999996L);
+  System.out.println("PASS: expense/income/balance by month/year/all, no monthly carry, negative/empty balances, categories, cents, leap day and large totals");
  }
 }

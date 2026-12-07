@@ -1,14 +1,14 @@
 # Preparación del historial compartido
 
-## Preparación de ingresos y balance · próxima app 1.4
+## Ingresos y balance · app 1.4
 
 Si ya configuraste la sincronización 1.3, ejecuta ahora **solo** [002_income_balance.sql](002_income_balance.sql) completo en **SQL Editor → New query → Run**. Debe terminar con `Success. No rows returned`. Conserva todos los gastos, cuentas y operaciones pendientes; no es necesario volver a ejecutar 001.
 
-Esta migración añade el tipo de movimiento y la conexión `bolsillo_sync_v2`. La app 1.3 sigue mostrando y compartiendo únicamente gastos; los ingresos se verán al instalar la próxima app 1.4 en ambos móviles. Los recibos de operaciones anteriores se conservan para no duplicar envíos pendientes durante la actualización.
+Esta migración añade el tipo de movimiento y la conexión `bolsillo_sync_v2`. La app 1.3 sigue mostrando y compartiendo únicamente gastos; los ingresos se verán al instalar la app 1.4 en ambos móviles. Los recibos de operaciones anteriores se conservan para no duplicar envíos pendientes durante la actualización.
 
 Para un proyecto nuevo, ejecuta primero 001 y después 002. No vuelvas a ejecutar 001 después de 002: volvería a instalar la función de sincronización antigua.
 
-**Estado: integrado en Xiaomi 1.3.** Los APK históricos 1.2 siguen siendo locales. Ejecutar este SQL no sube gastos por sí solo: cada móvil debe conectar y confirmar la cuenta desde Ajustes en la nueva app. Consulta la [guía de uso compartido](../entrega/COMPARTIR-GASTOS.md).
+**Estado: integrado en Xiaomi 1.4, con ingresos y gastos.** Los APK históricos 1.2 siguen siendo locales. Ejecutar este SQL no sube gastos por sí solo: cada móvil debe conectar y confirmar la cuenta desde Ajustes en la nueva app. Consulta la [guía de uso compartido](../entrega/COMPARTIR-GASTOS.md).
 
 El diseño inicial utiliza una cuenta de acceso de Bolsillo común para los dos teléfonos. Esta cuenta es distinta de la cuenta de administración de Supabase. Ambos teléfonos verán todo su historial, incluidos los cambios y eliminaciones. No hay un apartado de gastos personales.
 
@@ -25,11 +25,11 @@ Después, crea la cuenta común desde **Authentication → Users → Add user �
 
 ## Contrato de sincronización para Android
 
-- Dirección: `POST /rest/v1/rpc/bolsillo_sync`, con clave pública en `apikey` y sesión de usuario en `Authorization: Bearer …`.
+- Dirección: `POST /rest/v1/rpc/bolsillo_sync_v2` (1.4); `bolsillo_sync` se conserva para 1.3, con clave pública en `apikey` y sesión de usuario en `Authorization: Bearer …`.
 - Cuerpo: `{"p_operations":[]}` para consultar; hasta 100 operaciones por solicitud para escribir.
-- Cada operación contiene `op_id` UUID estable durante todos los reintentos, `id` UUID del gasto, `base_version` y `deleted` booleano. Crear o editar también requiere `concept`, `cents` entero, `category` entero de 0 a 8 y `date` ISO `YYYY-MM-DD`.
+- Cada operación nueva contiene `kind` (`expense` o `income`) y `op_id` UUID estable durante todos los reintentos, `id` UUID del gasto, `base_version` y `deleted` booleano. Crear o editar también requiere `concept`, `cents` entero, `category` entero de 0 a 8 para gastos o de 0 a 5 para ingresos y `date` ISO `YYYY-MM-DD`.
 - Los gastos nuevos usan `base_version: 0`. Las ediciones y eliminaciones usan la versión recibida del servidor. El servidor aumenta la versión cuando acepta un cambio.
-- La respuesta contiene `protocol: 1`, `owner_id`, `receipts` por operación (`applied` o `conflict`) y una instantánea completa de `expenses`, incluidos los registros eliminados con `deleted: true`.
+- La respuesta contiene `protocol: 2`, `owner_id`, `receipts` por operación (`applied` o `conflict`) y una instantánea completa de `expenses`, incluidos los registros eliminados con `deleted: true`.
 - El cliente debe conservar operaciones pendientes localmente y sus identificadores hasta recibir confirmación. Un reintento idéntico no duplica el gasto ni vuelve a aplicar una edición. Reutilizar un `op_id` con datos distintos se rechaza.
 - Si ambos móviles modifican el mismo gasto desde la misma versión, el segundo cambio devuelve `conflict`: no sobrescribe silenciosamente el primero. Android conserva el cambio local pendiente y ofrece una resolución explícita desde Ajustes → Revisar cambios antes de descartarlo.
 - Una eliminación permanece como marca en el servidor para que un móvil desconectado no pueda resucitar el gasto con una versión antigua.
@@ -42,7 +42,7 @@ La aplicación vincula su copia local a `owner_id` y rechaza el acceso con otra 
 
 Las tablas no conceden lectura ni escritura directa a los roles de la API. Tienen RLS activado. La función privada valida `auth.uid()` y nunca acepta un propietario elegido por el cliente. La entrada pública utiliza los permisos del usuario; únicamente las sesiones autenticadas pueden ejecutarla. No hay credenciales en este directorio.
 
-`tests/supabase_sync.mjs` ejecuta 41 comprobaciones en PostgreSQL aislado mediante PGlite, con identidades ficticias: acceso anónimo denegado, separación de cuentas, visibilidad compartida, duplicados por reintento, conflictos, eliminación, importes y fechas inválidos, y rollback de lotes. Se ejecuta también en GitHub. Este entorno simula el contrato de autenticación; no sustituye las pruebas posteriores de JWT y Android contra el proyecto Supabase real.
+`tests/supabase_sync.mjs` ejecuta 60 comprobaciones en PostgreSQL aislado mediante PGlite, con identidades ficticias: acceso anónimo denegado, separación de cuentas, visibilidad compartida, duplicados por reintento, conflictos, eliminación, importes y fechas inválidos, y rollback de lotes. Se ejecuta también en GitHub. Este entorno simula el contrato de autenticación; no sustituye las pruebas posteriores de JWT y Android contra el proyecto Supabase real.
 
 ```powershell
 npm install --prefix build/db-tests --no-audit --no-fund @electric-sql/pglite@0.6.2
@@ -78,3 +78,5 @@ Crea `.private/supabase-test-public.json`:
 Las pruebas instrumentadas usan archivos SQLite separados (`sync-test-a.db` y `sync-test-b.db`), comprueban la migración desde esquema 1 y simulan envíos con respuesta perdida, escritura durante un envío, conflicto tras descargar cambios, borrados y restauración repetida. El recorrido en dos emuladores comprueba inicio de sesión, renovación y cifrado de sesiones, altas en ambos sentidos, reconexión y eliminación.
 
 **No publicar `build/Bolsillo-test.apk`.** Es depurable y permite HTTP solo para las pruebas. Compila sin `-TestBuild` para generar la entrega firmada con la configuración HTTPS real. Las pruebas locales no validan por sí solas las credenciales de la cuenta real ni el comportamiento de HyperOS físico.
+
+El tipo de un movimiento es inmutable en el servidor: un UUID de gasto no puede convertirse en ingreso. El formulario fija el tipo al editar. Los recibos heredados sin `kind` se interpretan como gastos para conservar los reintentos de 1.3. `tests/android_income.py` comprueba el ejemplo 1000 − 100 = 900 en dos emuladores, edición y eliminación de ingresos, balance negativo y reconexión.

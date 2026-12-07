@@ -42,9 +42,18 @@ El propietario pidió el 23 de noviembre de 2026 presentar dos versiones separad
 
 ## Xiaomi 1.3: historial compartido
 
-- La entrega Xiaomi vigente pasa a `v1.3.0-xiaomi`, versionName 1.3 y versionCode 4. Samsung mantiene `v1.2.0-samsung`; no reemplazar sus APK ni etiquetas.
+- La entrega Xiaomi 1.3 es `v1.3.0-xiaomi`, versionName 1.3 y versionCode 4. Samsung mantiene `v1.2.0-samsung`; no reemplazar sus APK ni etiquetas.
 - SQLite pasa de esquema 1 a 2 mediante una migración aditiva. Conservar gastos, `sync_dirty`, `sync_outbox`, versiones remotas y vínculo de cuenta. No descartar cambios pendientes sin elección del usuario.
 - La configuración de Supabase se lee de `.private/supabase-public.json` al compilar. Solo URL HTTPS y clave publishable; nunca incorporar claves de administración ni contraseñas.
 - Las pruebas usan configuración y servidor locales, datos ficticios y APK de prueba fuera de `entrega/`. No publicar builds con `CloudConfig.TEST=true`, permiso HTTP ni `debuggable=true`.
 - Validar sincronización con `tests/supabase_sync.mjs`, `tests/SyncInstrumentation.java` y `tests/android_shared.py`. Distinguir emuladores con servidor local de pruebas de validación contra Supabase con una cuenta real.
 - Al comprobar GitHub durante esta tarea, el repositorio figuraba público. Se conservó su visibilidad actual; no cambiarla sin petición.
+
+## Xiaomi 1.4: ingresos y balance
+
+- Entrega vigente `v1.4.0-xiaomi`, versionName 1.4, versionCode 5. Conservar Samsung 1.2 y todas las etiquetas históricas.
+- SQLite esquema 3 añade `kind` (`expense`/`income`) con valor predeterminado `expense`, conservando cuentas, gastos y colas de sincronización. No reescribir operaciones en vuelo de versiones anteriores.
+- Supabase requiere `002_income_balance.sql` después de 001. No volver a ejecutar 001 tras 002. `bolsillo_sync_v2` devuelve ambos tipos; la conexión 1.3 devuelve solo gastos.
+- Balance = ingresos menos gastos del periodo. No arrastrar saldos anteriores en la vista mensual; Siempre incluye todo el historial. Mantener cálculos en céntimos enteros y admitir balances negativos.
+- Las copias JSON v2 incluyen el tipo; importar también v1 como gastos. Nunca interpretar un ingreso como gasto al restaurar o sincronizar.
+- Ejecutar MoneyTest, PeriodTotalsTest, supabase_sync.mjs, SyncInstrumentation y android_income.py para cambios en esta funcionalidad.

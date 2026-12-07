@@ -7,19 +7,20 @@ import org.json.*;
 import java.time.LocalDate;
 public final class ExpenseDb extends SQLiteOpenHelper {
  public static class Entry {
-  public String id,concept,date; public long cents; public int category;
-  public Entry(String i,String n,long a,int c,String d){id=i;concept=n;cents=a;category=c;date=d;}
+  public String id,concept,date,kind; public long cents; public int category;
+  public Entry(String i,String n,long a,int c,String d){this(i,n,a,c,d,"expense");}
+  public Entry(String i,String n,long a,int c,String d,String k){id=i;concept=n;cents=a;category=c;date=d;kind=k;}
  }
  public ExpenseDb(Context c){this(c,"bolsillo.db");}
- public ExpenseDb(Context c,String databaseName){super(c,databaseName,null,2);}
- public void onCreate(SQLiteDatabase db){db.execSQL("CREATE TABLE expenses(id TEXT PRIMARY KEY,concept TEXT NOT NULL,cents INTEGER NOT NULL CHECK(cents>0),category INTEGER NOT NULL,date TEXT NOT NULL)");createSync(db);}
- public void onUpgrade(SQLiteDatabase db,int a,int b){if(a==1&&b==2)createSync(db);else throw new IllegalStateException("Versión no compatible");}
+ public ExpenseDb(Context c,String databaseName){super(c,databaseName,null,3);}
+ public void onCreate(SQLiteDatabase db){db.execSQL("CREATE TABLE expenses(id TEXT PRIMARY KEY,concept TEXT NOT NULL,cents INTEGER NOT NULL CHECK(cents>0),category INTEGER NOT NULL,date TEXT NOT NULL,kind TEXT NOT NULL DEFAULT 'expense' CHECK(kind IN ('expense','income')))");createSync(db);}
+ public void onUpgrade(SQLiteDatabase db,int a,int b){if(b!=3||a<1||a>2)throw new IllegalStateException("Versión no compatible");if(a==1)createSync(db);db.execSQL("ALTER TABLE expenses ADD COLUMN kind TEXT NOT NULL DEFAULT 'expense' CHECK(kind IN ('expense','income'))");}
  public void save(Entry e){save(e,-1);}
  public void save(Entry e,long expected){SQLiteDatabase d=getWritableDatabase();d.beginTransaction();try{put(d,e);if(!owner(d).isEmpty())dirty(d,expected(json(e,false),expected));d.setTransactionSuccessful();}finally{d.endTransaction();}}
- private void put(SQLiteDatabase db,Entry e){ContentValues v=new ContentValues();v.put("id",e.id);v.put("concept",e.concept);v.put("cents",e.cents);v.put("category",e.category);v.put("date",e.date);if(db.insertWithOnConflict("expenses",null,v,SQLiteDatabase.CONFLICT_REPLACE)==-1)throw new IllegalStateException("No se pudo guardar");}
+ private void put(SQLiteDatabase db,Entry e){ContentValues v=new ContentValues();v.put("id",e.id);v.put("concept",e.concept);v.put("cents",e.cents);v.put("category",e.category);v.put("date",e.date);v.put("kind",e.kind);if(db.insertWithOnConflict("expenses",null,v,SQLiteDatabase.CONFLICT_REPLACE)==-1)throw new IllegalStateException("No se pudo guardar");}
  public void delete(String id){delete(id,-1);}
  public void delete(String id,long expected){SQLiteDatabase d=getWritableDatabase();d.beginTransaction();try{Entry e=find(d,id);if(e!=null&&!owner(d).isEmpty())dirty(d,expected(json(e,true),expected));d.delete("expenses","id=?",new String[]{id});d.setTransactionSuccessful();}finally{d.endTransaction();}}
- public ArrayList<Entry> all(){ArrayList<Entry> list=new ArrayList<>();try(Cursor c=getReadableDatabase().rawQuery("SELECT id,concept,cents,category,date FROM expenses ORDER BY date DESC,rowid DESC",null)){while(c.moveToNext())list.add(new Entry(c.getString(0),c.getString(1),c.getLong(2),c.getInt(3),c.getString(4)));}return list;}
+ public ArrayList<Entry> all(){ArrayList<Entry> list=new ArrayList<>();try(Cursor c=getReadableDatabase().rawQuery("SELECT id,concept,cents,category,date,kind FROM expenses ORDER BY date DESC,rowid DESC",null)){while(c.moveToNext())list.add(new Entry(c.getString(0),c.getString(1),c.getLong(2),c.getInt(3),c.getString(4),c.getString(5)));}return list;}
  public int merge(ArrayList<Entry> list){SQLiteDatabase db=getWritableDatabase();int added=0;db.beginTransaction();try{for(Entry e:list){try(Cursor c=db.rawQuery("SELECT id FROM expenses WHERE id=?",new String[]{e.id})){if(c.moveToFirst())continue;}put(db,e);if(!owner(db).isEmpty())dirty(db,json(e,false));added++;}db.setTransactionSuccessful();}finally{db.endTransaction();}return added;}
  private void createSync(SQLiteDatabase d){
   d.execSQL("CREATE TABLE sync_meta(k TEXT PRIMARY KEY,v TEXT NOT NULL)");
@@ -41,14 +42,15 @@ public final class ExpenseDb extends SQLiteOpenHelper {
    d.setTransactionSuccessful();
   }finally{d.endTransaction();}
  }
- public static JSONObject json(Entry e,boolean deleted){try{return new JSONObject().put("id",e.id).put("concept",e.concept).put("cents",e.cents).put("category",e.category).put("date",e.date).put("deleted",deleted);}catch(JSONException x){throw new IllegalArgumentException(x);}}
+ public static JSONObject json(Entry e,boolean deleted){try{return new JSONObject().put("kind",e.kind).put("id",e.id).put("concept",e.concept).put("cents",e.cents).put("category",e.category).put("date",e.date).put("deleted",deleted);}catch(JSONException x){throw new IllegalArgumentException(x);}}
  public static Entry entry(JSONObject j)throws JSONException{
+  String kind=j.optString("kind","expense");if(!kind.equals("expense")&&!kind.equals("income"))throw new IllegalArgumentException("Tipo no válido");
   String id=j.getString("id"),name=j.getString("concept"),date=j.getString("date");UUID.fromString(id);
   LocalDate parsed=LocalDate.parse(date);long cents=j.getLong("cents");int cat=j.getInt("category");
-  if(!parsed.toString().equals(date)||parsed.getYear()<1||parsed.getYear()>9999||name.trim().isEmpty()||name.length()>120||cents<1||cents>999999999L||cat<0||cat>8)throw new IllegalArgumentException("Gasto remoto no válido");
-  return new Entry(id,name,cents,cat,date);
+  if(!parsed.toString().equals(date)||parsed.getYear()<1||parsed.getYear()>9999||name.trim().isEmpty()||name.length()>120||cents<1||cents>999999999L||cat<0||cat>(kind.equals("income")?5:8))throw new IllegalArgumentException("Gasto remoto no válido");
+  return new Entry(id,name,cents,cat,date,kind);
  }
- private Entry find(SQLiteDatabase d,String id){try(Cursor c=d.rawQuery("SELECT id,concept,cents,category,date FROM expenses WHERE id=?",new String[]{id})){return c.moveToFirst()?new Entry(c.getString(0),c.getString(1),c.getLong(2),c.getInt(3),c.getString(4)):null;}}
+ private Entry find(SQLiteDatabase d,String id){try(Cursor c=d.rawQuery("SELECT id,concept,cents,category,date,kind FROM expenses WHERE id=?",new String[]{id})){return c.moveToFirst()?new Entry(c.getString(0),c.getString(1),c.getLong(2),c.getInt(3),c.getString(4),c.getString(5)):null;}}
  private JSONObject expected(JSONObject p,long v){try{return p.put("_expected",v);}catch(JSONException e){throw new IllegalArgumentException(e);}}
  public long version(String id){try{JSONObject r=remote(id);return r==null?0:r.getLong("version");}catch(JSONException e){throw new IllegalStateException(e);}}
  private void dirty(SQLiteDatabase d,JSONObject payload){try{
@@ -72,11 +74,12 @@ public final class ExpenseDb extends SQLiteOpenHelper {
   }finally{d.endTransaction();}
  }
  private static boolean same(JSONObject a,JSONObject b)throws JSONException{
+  if(!a.optString("kind","expense").equals(b.optString("kind","expense")))return false;
   if(a.getBoolean("deleted")&&b.getBoolean("deleted"))return true;
   return a.getBoolean("deleted")==b.getBoolean("deleted")&&a.getString("concept").equals(b.getString("concept"))&&a.getLong("cents")==b.getLong("cents")&&a.getInt("category")==b.getInt("category")&&a.getString("date").equals(b.getString("date"));
  }
  public boolean apply(JSONObject response)throws JSONException{
-  if(response.getInt("protocol")!=1||!response.getString("owner_id").equals(owner()))throw new IllegalStateException("La respuesta pertenece a otra cuenta");
+  if(response.getInt("protocol")!=2||!response.getString("owner_id").equals(owner()))throw new IllegalStateException("La respuesta pertenece a otra cuenta");
   JSONArray rows=response.getJSONArray("expenses"),acks=response.getJSONArray("receipts");if(rows.length()>50000)throw new IllegalArgumentException("Historial demasiado grande");
   HashMap<String,JSONObject> remote=new HashMap<>();
   for(int i=0;i<rows.length();i++){JSONObject j=rows.getJSONObject(i);Entry e=entry(j);j.getBoolean("deleted");if(j.getLong("version")<1||remote.put(e.id,j)!=null)throw new IllegalArgumentException("Respuesta no válida");}

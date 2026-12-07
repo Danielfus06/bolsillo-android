@@ -78,8 +78,8 @@ public final class SyncManager {
    // Bound one pass to 10 batches; further pending data is sent on the next tick.
    for(int pass=0;pass<10;pass++){
     JSONArray batch=db.batch();JSONObject body=new JSONObject().put("p_operations",batch),reply;
-    try{reply=request("/rest/v1/rpc/bolsillo_sync",body,s.getString("access"));}
-    catch(HttpError ex){if(ex.code!=401)throw ex;s=refresh(s);reply=request("/rest/v1/rpc/bolsillo_sync",body,s.getString("access"));}
+    try{reply=request("/rest/v1/rpc/bolsillo_sync_v2",body,s.getString("access"));}
+    catch(HttpError ex){if(ex.code!=401)throw ex;s=refresh(s);reply=request("/rest/v1/rpc/bolsillo_sync_v2",body,s.getString("access"));}
     changed|=db.apply(reply);if(batch.length()<100)break;
    }
    int conflicts=db.conflicts(),pending=db.pending();
@@ -87,7 +87,7 @@ public final class SyncManager {
   }catch(AuthRequired e){status="La sesión ha caducado. Vuelve a entrar con la misma cuenta; tus cambios siguen guardados.";
   }catch(HttpError e){
    if(e.code==400||e.code==401){status="Revisa tu sesión o los cambios pendientes. Tus gastos siguen guardados.";}
-   else if(e.code==404||e.code==403)status="No se pudo acceder al registro compartido. Revisa la configuración.";
+   else if(e.code==404||e.code==403)status="El servicio compartido necesita actualizarse o revisar sus permisos. Consulta la guía de actualización.";
    else status="Servidor no disponible. Tus cambios siguen pendientes.";
   }catch(Exception e){status="No se pudo sincronizar. Tus cambios siguen guardados; reintentaremos al abrir la app.";}
   finally{synchronized(this){queued=false;}notifyUI(changed);}

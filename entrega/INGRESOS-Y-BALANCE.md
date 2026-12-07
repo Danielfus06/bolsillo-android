@@ -1,0 +1,54 @@
+# Ingresos, gastos y balance · Xiaomi 1.4
+
+Ahora puedes registrar dinero que entra, además de lo que gastas. Por ejemplo: **1.000 € de ingresos − 100 € de gastos = 900 € de balance**.
+
+## Añadir un ingreso
+
+1. En **Añadir**, elige **Ingreso**.
+2. Introduce el importe, el concepto y la fecha.
+3. Elige una categoría: **Nómina, Trabajo extra, Ventas, Regalos, Reembolsos u Otros ingresos**.
+4. Pulsa **Revisar ingreso → Guardar**.
+
+Para un gasto, elige **Gasto** y usa las categorías habituales. Introduce siempre un importe positivo; el tipo indica si se suma como ingreso o se resta como gasto. El tipo se elige al crear el movimiento. Para corregir un movimiento creado con el tipo equivocado, elimínalo y vuelve a registrarlo con el tipo correcto.
+
+## Tres vistas en Resumen
+
+| Vista | Qué muestra |
+| --- | --- |
+| **Balance** | Ingresos menos gastos, con los dos importes separados, un gráfico comparativo y el desglose por periodos. |
+| **Gastos** | El total gastado, el reparto por las categorías de siempre y su evolución. Los ingresos no se cuentan como gastos. |
+| **Ingresos** | El total ingresado, el reparto por categorías de ingresos y su evolución. |
+
+Todas funcionan con **Mes**, **Año** y **Siempre**:
+
+- **Mes:** balance del mes seleccionado y comparación de los últimos seis meses.
+- **Año:** balance del año seleccionado y desglose de enero a diciembre, incluidos los meses vacíos.
+- **Siempre:** balance de todos los movimientos guardados y restaurados, con desglose por años.
+
+El balance mensual es la diferencia **de ese mes**; no arrastra el saldo de meses anteriores. El anual hace lo mismo para ese año. Para ver lo que queda sumando todo el historial, usa **Siempre**. Si gastas más de lo que ingresas, el balance aparece negativo. No es una consulta a tu banco: solo incluye los movimientos que hayas registrado.
+
+## Movimientos y dos móviles
+
+En **Movimientos**, filtra por **Todos**, **Gastos** o **Ingresos**, además del periodo, categoría y búsqueda por concepto. Los totales de esa pantalla corresponden a los filtros elegidos. Puedes editar o eliminar tanto ingresos como gastos.
+
+Con la cuenta común ya conectada, los ingresos se comparten igual que los gastos. Instala **1.4 en los dos móviles** para que ambos vean ingresos y balance. La app 1.3 sigue compartiendo gastos, pero no muestra ingresos ni los interpreta como gastos.
+
+## Actualizar sin perder datos
+
+1. Guarda una copia **JSON** desde Ajustes en cada móvil y comprueba los cambios pendientes.
+2. En Supabase, ejecuta completo [002_income_balance.sql](../supabase/002_income_balance.sql) en **SQL Editor → New query → Run**, si todavía no lo has hecho. Si ya terminó con `Success`, no necesitas repetirlo. No vuelvas a ejecutar 001.
+3. Instala `Bolsillo-Xiaomi-1.4.apk` encima de la app actual, **sin desinstalar ni borrar datos**.
+4. Se conservan los gastos existentes, la cuenta vinculada, la sesión y los envíos pendientes. Los movimientos antiguos siguen siendo gastos.
+5. Comprueba **Resumen → Siempre → Balance** y el estado de sincronización en ambos móviles.
+
+## Copias y exportación
+
+Las copias JSON nuevas incluyen el tipo de cada movimiento y permiten restaurar ingresos y gastos. La versión 1.4 también lee tus copias JSON antiguas, que contienen solo gastos. Las apps anteriores no pueden restaurar las copias nuevas: utiliza 1.4 o posterior para ello.
+
+El CSV incluye una columna **Tipo** para distinguir ingresos de gastos. Es una exportación para hojas de cálculo; no se importa en Bolsillo. Actualizar normalmente no requiere restaurar ni importar ningún archivo.
+
+## Comprobaciones
+
+Pruebas de importes y balance por mes, año e historial completo, balances negativos, meses vacíos, categorías y céntimos. La migración del servidor se comprueba con gastos y recibos de operaciones ya existentes. En Android se comprueba la actualización desde los esquemas locales anteriores, los envíos pendientes, los ingresos compartidos y las copias JSON antiguas y nuevas.
+
+Las pruebas usan datos ficticios y un servidor local con la misma migración PostgreSQL. El nuevo punto de conexión del Supabase real se ha comprobado sin sesión y deniega el acceso. La prueba final con vuestra cuenta se realiza al abrir la actualización en los móviles; no se ha utilizado vuestra contraseña ni vuestros movimientos durante el desarrollo.

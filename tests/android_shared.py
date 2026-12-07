@@ -20,7 +20,10 @@ class Phone:
   raise AssertionError('No fresh snapshot: '+self.serial)
  def texts(self):return [n.get('text','') for n in self.tree().iter('node')]
  def click(self,label):
-  nodes=list(self.tree().iter('node'));n=next((n for n in nodes if n.get('text','').casefold()==label.casefold() or n.get('content-desc','')==label),None)
+  for attempt in range(4):
+   nodes=list(self.tree().iter('node'));n=next((n for n in nodes if n.get('text','').casefold()==label.casefold() or n.get('content-desc','')==label),None)
+   if n is not None:break
+   bounds=next(n.get('bounds') for n in nodes if n.get('bounds')!='[0,0][0,0]');x,y,w,h=map(int,re.findall(r'\d+',bounds));self.adb('shell','input','swipe',str(w//2),str(int(h*.8)),str(w//2),str(int(h*.3)),'350');time.sleep(.4)
   assert n is not None, (self.serial,label,[n.get('text') for n in nodes])
   x,y,r,b=map(int,re.findall(r'\d+',n.get('bounds')));self.adb('shell','input','tap',str((x+r)//2),str((y+b)//2));time.sleep(.6)
  def type(self,label,value):self.click(label);self.adb('shell','input','text',value);self.adb('shell','input','keyevent','4')
@@ -32,10 +35,10 @@ class Phone:
  def connect(self):
   self.click('⚙ Ajustes')
   if 'Sincronizar ahora' in self.texts():self.click('Sincronizar ahora');self.wait('Sincronizado');return
-  self.click('Conectar cuenta común');self.type('Correo de Bolsillo','prueba@example.invalid');self.type('Contraseña de Bolsillo','SoloPrueba123!');self.click('Entrar');self.wait('Compartir todo el historial');self.click('Compartir gastos');self.wait('Sincronizado')
+  self.click('Conectar cuenta común');self.type('Correo de Bolsillo','prueba@example.invalid');self.type('Contraseña de Bolsillo','SoloPrueba123!');self.click('Entrar');self.wait('Compartir todo el historial');self.click('Compartir historial');self.wait('Sincronizado')
  def add(self,name,amount):
   self.click('＋ Añadir');self.type('0,00',amount);self.type('¿En qué has gastado?',name.replace(' ','%s'));self.click('Revisar gasto  →');self.click('Guardar')
- def history(self):self.click('≡ Gastos');self.click('Siempre')
+ def history(self):self.click('≡ Movimientos');self.click('Siempre')
  def snapshot(self,name):
   data=subprocess.check_output([ADB,'-s',self.serial,'exec-out','screencap','-p']);Path('analysis',name).write_bytes(data)
 

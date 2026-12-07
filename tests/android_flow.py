@@ -16,6 +16,7 @@ def click(label):
   nodes=list(tree().iter('node'))
   match=next((n for n in nodes if n.get('text','').casefold()==label.casefold() or n.get('content-desc')==label),None)
   if match is not None:break
+  if label.startswith('Revisar '):adb('shell','input','swipe','500','1800','500','800','350')
   time.sleep(1)
  if match is None: raise AssertionError('Missing: '+label+' / '+str([n.get('text') for n in nodes]))
  x1,y1,x2,y2=map(int,re.findall(r'\d+',match.get('bounds')))
@@ -30,14 +31,14 @@ def screenshot(name):
 def main():
  adb('shell','am','force-stop','es.bolsillo.app');adb('shell','am','start','-n','es.bolsillo.app/.MainActivity')
  type_in('0,00','12.50');type_in('¿En qué has gastado?','Cafe')
- click('Revisar gasto  →');assert_text('¿Guardamos este gasto?');assert_text('12,50');click('Guardar')
+ click('Revisar gasto  →');assert_text('¿Guardamos este gasto?');assert_text('12,50');click('Guardar');click('Gastos')
  assert_text('12,50');assert_text('1 gastos registrados');screenshot('summary-test.png')
  adb('shell','am','force-stop','es.bolsillo.app');adb('shell','am','start','-n','es.bolsillo.app/.MainActivity');time.sleep(.5)
- assert_text('Un gasto. Y listo.');click('◴ Resumen');assert_text('12,50');assert_text('1 gastos registrados')
- click('≡ Gastos');assert_text('Cafe');click('Cafe');click('Editar');assert_text('Editar gasto')
+ assert_text('Un gasto. Y listo.');click('◴ Resumen');click('Gastos');assert_text('12,50');assert_text('1 gastos registrados')
+ click('≡ Movimientos');assert_text('Cafe');click('Cafe');click('Editar');assert_text('Editar gasto')
  click('12,50');adb('shell','input','keyevent','123');adb('shell','input','keyevent','67');adb('shell','input','keyevent','67');adb('shell','input','keyevent','67');adb('shell','input','keyevent','67');adb('shell','input','keyevent','67');adb('shell','input','text','15.75');adb('shell','input','keyevent','4')
- click('Revisar gasto  →');assert_text('15,75');click('Guardar');assert_text('15,75');assert_text('1 gastos registrados')
- click('≡ Gastos');click('Cafe');click('Eliminar');click('Cancelar');assert_text('Cafe');click('Cafe');click('Eliminar');click('Eliminar');assert_text('0 movimientos')
+ click('Revisar gasto  →');assert_text('15,75');click('Guardar');click('Gastos');assert_text('15,75');assert_text('1 gastos registrados')
+ click('≡ Movimientos');click('Cafe');click('Eliminar');click('Cancelar');assert_text('Cafe');click('Cafe');click('Eliminar');click('Eliminar');assert_text('0 movimientos')
  print('PASS: create, confirm, chart, persistence after restart, quick launch, edit without duplicate, cancel deletion, delete')
 
 if __name__ == "__main__":

@@ -1,16 +1,16 @@
 # Un historial común en los dos móviles
 
-La entrega **Xiaomi 1.3** permite usar una cuenta común de Bolsillo en dos móviles. Ambos pueden añadir, editar y eliminar gastos. Los totales de Mes, Año y Siempre incluyen el mismo historial una vez sincronizado.
+La entrega **Xiaomi 1.4** permite usar una cuenta común de Bolsillo en dos móviles. Ambos pueden añadir, editar y eliminar gastos. Los totales de Mes, Año y Siempre incluyen el mismo historial una vez sincronizado.
 
 ## Activarlo sin perder lo que ya tienes
 
 1. En cada móvil que ya tenga gastos, guarda una copia desde **Ajustes → Guardar copia de seguridad**. Es un archivo JSON, no CSV.
-2. Instala `Bolsillo-Xiaomi-1.3.apk` **encima de la app actual**, sin desinstalar ni borrar datos. En el segundo móvil puedes instalarla por primera vez.
-3. En el primer móvil, abre **Ajustes → Gastos compartidos → Conectar cuenta común**.
+2. Instala `Bolsillo-Xiaomi-1.4.apk` **encima de la app actual**, sin desinstalar ni borrar datos. En el segundo móvil puedes instalarla por primera vez.
+3. En el primer móvil, abre **Ajustes → Historial compartido → Conectar cuenta común**.
 4. Introduce el correo y la contraseña de la cuenta creada en **Supabase → Authentication → Users**. No uses la contraseña de administración de Supabase.
-5. Revisa la explicación y pulsa **Compartir gastos**. Los gastos locales se incorporan a la cuenta común y se descargan los que ya existan. Espera al mensaje **Sincronizado**.
+5. Revisa la explicación y pulsa **Compartir historial**. Los gastos locales se incorporan a la cuenta común y se descargan los que ya existan. Espera al mensaje **Sincronizado**.
 6. Repite en el segundo móvil con **exactamente el mismo correo y contraseña**.
-7. Añade un gasto desde un móvil y abre **Gastos → Siempre** en el otro. Con Internet y ambas apps abiertas, debería aparecer tras unos segundos.
+7. Añade un gasto desde un móvil y abre **Movimientos → Siempre** en el otro. Con Internet y ambas apps abiertas, debería aparecer tras unos segundos.
 
 No hace falta importar la copia JSON para actualizar. Guárdala como respaldo. Si ambos teléfonos ya contienen una copia del mismo gasto con el mismo identificador, no se duplica. Dos gastos introducidos manualmente por separado tienen identificadores distintos y se consideran movimientos distintos, aunque su concepto e importe coincidan.
 
@@ -49,3 +49,7 @@ Se comprueban la lógica de importes, los permisos del servidor, la migración d
 La comprobación final con vuestra cuenta real se hace al iniciar sesión en los móviles: no se ha usado vuestra contraseña ni se han subido vuestros gastos durante las pruebas. No se ha probado el doble toque físico del Redmi.
 
 El registro admite hasta 50000 entradas, incluidas las marcas de gastos eliminados. La sincronización no es una copia de seguridad histórica: las eliminaciones se comparten. Conserva copias JSON periódicas.
+
+## Ingresos y balance
+
+La actualización 1.4 añade ingresos y balance a Mes, Año y Siempre. Consulta la [guía de ingresos](INGRESOS-Y-BALANCE.md) para actualizar Supabase, instalar en los dos móviles y conservar el historial. En Resumen puedes elegir Balance, Gastos o Ingresos; el listado se llama Movimientos.
