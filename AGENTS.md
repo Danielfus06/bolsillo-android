@@ -35,7 +35,16 @@ El propietario pidió el 23 de noviembre de 2026 presentar dos versiones separad
 
 ## Actualización 1.2 para ambas marcas
 
-- Las entregas vigentes son `v1.2.0-samsung` y `v1.2.0-xiaomi`, ambas con versionName 1.2 y versionCode 3. Comparten código, firma y APK; los archivos de descarga llevan el nombre de la marca.
+- Las entregas 1.2 son `v1.2.0-samsung` y `v1.2.0-xiaomi`, ambas con versionName 1.2 y versionCode 3. Comparten código, firma y APK; los archivos de descarga llevan el nombre de la marca.
 - Mantener la base de datos y el identificador `es.bolsillo.app` para permitir actualizar encima sin perder gastos. No cambiar las claves de firma.
 - Las copias restaurables son JSON. No indicar que el CSV se puede importar mientras la app no ofrezca esa función.
 - El histórico «Siempre» incluye todos los registros guardados/restaurados y se basa en sus fechas, no en la fecha de instalación.
+
+## Xiaomi 1.3: historial compartido
+
+- La entrega Xiaomi vigente pasa a `v1.3.0-xiaomi`, versionName 1.3 y versionCode 4. Samsung mantiene `v1.2.0-samsung`; no reemplazar sus APK ni etiquetas.
+- SQLite pasa de esquema 1 a 2 mediante una migración aditiva. Conservar gastos, `sync_dirty`, `sync_outbox`, versiones remotas y vínculo de cuenta. No descartar cambios pendientes sin elección del usuario.
+- La configuración de Supabase se lee de `.private/supabase-public.json` al compilar. Solo URL HTTPS y clave publishable; nunca incorporar claves de administración ni contraseñas.
+- Las pruebas usan configuración y servidor locales, datos ficticios y APK de prueba fuera de `entrega/`. No publicar builds con `CloudConfig.TEST=true`, permiso HTTP ni `debuggable=true`.
+- Validar sincronización con `tests/supabase_sync.mjs`, `tests/SyncInstrumentation.java` y `tests/android_shared.py`. Distinguir emuladores con servidor local de pruebas de validación contra Supabase con una cuenta real.
+- Al comprobar GitHub durante esta tarea, el repositorio figuraba público. Se conservó su visibilidad actual; no cambiarla sin petición.

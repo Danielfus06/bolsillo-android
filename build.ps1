@@ -1,3 +1,4 @@
+param([switch]$TestBuild)
 $ErrorActionPreference = 'Stop'
 $sdk = 'C:\Users\danie\AppData\Local\Android\Sdk'
 $bt = Join-Path $sdk 'build-tools\35.0.0'
@@ -9,7 +10,26 @@ $apkPath = "entrega/Bolsillo-$appVersion.apk"
 function Check { if ($LASTEXITCODE -ne 0) { throw "Build failed: $LASTEXITCODE" } }
 New-Item -ItemType Directory -Force build/classes,build/dex,entrega,.private | Out-Null
 New-Item -ItemType Directory -Force build/generated | Out-Null
-& "$bt/aapt.exe" package -f -m -J build/generated -M app/AndroidManifest.xml -S app/res -I $android -F build/resources.apk
+$cloudFile = if ($TestBuild) { '.private/supabase-test-public.json' } else { '.private/supabase-public.json' }
+if (!(Test-Path $cloudFile)) { throw 'Falta la configuración pública de Supabase en .private. Consulta supabase/README.md.' }
+$cloud = Get-Content -Raw -Encoding UTF8 $cloudFile | ConvertFrom-Json
+if (!$TestBuild -and $cloud.url -notmatch '^https://[a-z0-9-]+\.supabase\.co$') { throw 'La entrega requiere una URL HTTPS de Supabase' }
+if ($cloud.publishable_key -notmatch '^sb_publishable_[A-Za-z0-9_-]+$') { throw 'Solo se permite una clave pública publishable' }
+if ($TestBuild -and $cloud.url -ne 'http://127.0.0.1:18765') { throw 'Las pruebas solo permiten el servidor local del emulador' }
+$testLiteral = if ($TestBuild) { 'true' } else { 'false' }
+$configDir = 'build/generated/es/bolsillo/app'
+New-Item -ItemType Directory -Force $configDir | Out-Null
+$configSource = 'package es.bolsillo.app; public final class CloudConfig { public static final String URL="' + $cloud.url + '"; public static final String KEY="' + $cloud.publishable_key + '"; public static final boolean TEST=' + $testLiteral + '; }'
+[IO.File]::WriteAllText((Join-Path $PWD "$configDir/CloudConfig.java"), $configSource)
+$buildManifest = 'app/AndroidManifest.xml'
+if ($TestBuild) {
+ $testManifest = (Get-Content -Raw -Encoding UTF8 $buildManifest).Replace('<application ', '<application android:usesCleartextTraffic="true" android:debuggable="true" ')
+ New-Item -ItemType Directory -Force build/test-manifest | Out-Null
+ $buildManifest = 'build/test-manifest/AndroidManifest.xml'
+ [IO.File]::WriteAllText((Join-Path $PWD $buildManifest), $testManifest)
+ $apkPath = 'build/Bolsillo-test.apk'
+}
+& "$bt/aapt.exe" package -f -m -J build/generated -M $buildManifest -S app/res -I $android -F build/resources.apk
 Check
 $sources = @(Get-ChildItem app/src,build/generated -Filter *.java -Recurse | ForEach-Object FullName)
 & "$jdk/bin/javac.exe" -encoding UTF-8 -source 8 -target 8 -classpath $android -d build/classes @sources
@@ -36,6 +56,7 @@ Check
 & "$jdk/bin/java.exe" -jar "$bt/lib/apksigner.jar" verify --verbose $apkPath
 Check
 Get-FileHash $apkPath -Algorithm SHA256
-# Two explicit downloads share the same tested app and signing identity.
-Copy-Item $apkPath "entrega/Bolsillo-Samsung-$appVersion.apk" -Force
-Copy-Item $apkPath "entrega/Bolsillo-Xiaomi-$appVersion.apk" -Force
+# This release updates Xiaomi only; historical Samsung downloads remain intact.
+if (!$TestBuild) {
+ Copy-Item $apkPath "entrega/Bolsillo-Xiaomi-$appVersion.apk" -Force
+}

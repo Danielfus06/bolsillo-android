@@ -1,10 +1,10 @@
 # Versión 2 · Xiaomi Redmi Note 13 Pro 5G · HyperOS 3
 
-Entrega Xiaomi actualizada. Versión interna de Android: **1.2**. Instalador: **Bolsillo-Xiaomi-1.2.apk**.
+Entrega Xiaomi actualizada. Versión interna de Android: **1.3**. Instalador: **Bolsillo-Xiaomi-1.3.apk**.
 
-[Descargar versión 2 · Xiaomi](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.2.0-xiaomi) · [Volver a las dos versiones](../README.md)
+[Descargar versión 2 · Xiaomi](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.3.0-xiaomi) · [Volver a las dos versiones](../README.md)
 
-Esta versión conserva el registro, las categorías, los gráficos y las copias de Bolsillo, y añade accesos rápidos de Android e instrucciones para Xiaomi. El mismo APK también sirve para Samsung.
+Esta versión conserva el registro, las categorías, los gráficos, las copias y los accesos rápidos de Bolsillo, y añade el historial compartido mediante Supabase. La entrega Samsung 1.2 se mantiene separada en la portada del proyecto.
 
 ![Accesos de Bolsillo 1.1 y guía de Xiaomi](Accesos-Xiaomi.png)
 
@@ -18,11 +18,17 @@ En **Resumen** y **Gastos**, elige **Mes**, **Año** o **Siempre**. «Año» agr
 
 ## Instalar
 
-1. Descarga `Bolsillo-Xiaomi-1.2.apk` desde [la actualización 1.2](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.2.0-xiaomi). El repositorio es privado: entra con la cuenta de GitHub que tenga acceso. También puedes pasar el APK del ordenador al teléfono por USB o Quick Share.
+1. Descarga `Bolsillo-Xiaomi-1.3.apk` desde [la actualización 1.3](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.3.0-xiaomi). También puedes pasar el APK del ordenador al teléfono por USB o Quick Share.
 2. En el Redmi, abre el APK desde el gestor de archivos y sigue las indicaciones de Android.
 3. Abre Bolsillo. No necesita cuenta ni conexión para registrar gastos.
 
 Si ya tienes Bolsillo en ese teléfono, instala la actualización encima, sin desinstalar. Mantiene el mismo identificador, firma y base de datos. Es recomendable exportar una copia antes de actualizar.
+
+## Compartir todos los gastos entre dos móviles
+
+En cada teléfono, abre **Ajustes → Conectar cuenta común**, entra con el mismo correo y contraseña de Bolsillo y confirma **Compartir gastos**. Espera al estado **Sincronizado**. Se conservan y se incorporan los gastos existentes. La cuenta es distinta del acceso de administración de Supabase.
+
+Con Internet y la app abierta, el historial se comprueba cada ocho segundos. Los cambios sin conexión se envían al recuperar Internet con la app abierta o al reabrirla. Consulta la [guía de gastos compartidos](COMPARTIR-GASTOS.md) para conflictos, copias y cierre de sesión.
 
 ## Acceso desde la pantalla de inicio
 
@@ -60,10 +66,10 @@ Necesita sensores compatibles y funcionamiento en segundo plano. Revisa los perm
 2. Pasa el archivo JSON al Redmi.
 3. En el Redmi, abre **Bolsillo → Ajustes → Restaurar copia** y selecciona el archivo.
 
-La restauración añade los gastos que no existan y no sustituye los que ya tengan el mismo identificador. No hay sincronización automática entre móviles.
+La restauración añade los gastos que no existan y no sustituye los que ya tengan el mismo identificador. Si conectas la cuenta común, los nuevos gastos restaurados también se incorporan al historial compartido al sincronizar.
 
 ## Qué se ha probado
 
-Compilación y firma Android. La versión 1.0 fue probada en un emulador y el propietario ha confirmado que funciona en su Samsung. La actualización 1.2 se verifica en un emulador Android; todavía queda probar la instalación y los accesos en el Redmi físico. No se ha simulado un Xiaomi ni se garantiza un gesto que el fabricante no ofrezca.
+Compilación y firma Android. La versión 1.0 fue probada en un emulador y el propietario ha confirmado que funciona en su Samsung. La actualización 1.3 se verifica en un emulador Android; todavía queda probar la instalación y los accesos en el Redmi físico. No se ha simulado un Xiaomi ni se garantiza un gesto que el fabricante no ofrezca.
 
 Referencia de Xiaomi sobre ajustes y accesibilidad, cuyas funciones varían según el dispositivo: [soporte oficial](https://www.mi.com/es/support/faq/details/KA-1131518/).

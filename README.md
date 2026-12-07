@@ -11,32 +11,32 @@ Tu gestor de gastos para Android: anota lo que gastas en segundos y descubre dó
 ![Sin conexión](https://img.shields.io/badge/Funciona-sin_conexión-276653?style=flat-square)
 ![Idioma](https://img.shields.io/badge/Idioma-Español-276653?style=flat-square)
 
-[**Versión 1 · Samsung**](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.2.0-samsung) · [**Versión 2 · Xiaomi**](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.2.0-xiaomi)
+[**Versión 1 · Samsung**](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.2.0-samsung) · [**Versión 2 · Xiaomi**](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.3.0-xiaomi)
 
 </div>
 
 ## Elige la versión para tu móvil
 
-**Actualización 1.2 disponible para las dos entregas:** resumen mensual, anual y de todo el historial. Instala la actualización encima de tu app para conservar los gastos.
+**Nuevo en Xiaomi 1.3: historial compartido entre dos móviles con Supabase.** Samsung conserva su entrega 1.2 con Mes, Año y Siempre. Instala la actualización encima de tu app para conservar los gastos.
 
 | | Versión 1 · Samsung | Versión 2 · Xiaomi |
 | --- | --- | --- |
 | **Móvil de referencia** | Samsung Galaxy S24 | Redmi Note 13 Pro 5G · HyperOS 3 |
-| **Versión interna actual** | **1.2**, actualiza desde 1.0 o 1.1 | **1.2**, actualiza desde 1.1 |
-| **Nuevo en ambas** | Mes, Año y Siempre; gráficos y listado por periodo | Mes, Año y Siempre; gráficos y listado por periodo |
+| **Versión interna actual** | **1.2**, actualiza desde 1.0 o 1.1 | **1.3**, actualiza desde 1.1 o 1.2 |
+| **Funciones** | Mes, Año y Siempre; datos locales | Mes, Año y Siempre; cuenta común y sincronización opcional |
 | **Acceso rápido** | Good Lock / RegiStar; también inicio y panel rápido | Inicio y Centro de control, según soporte del sistema |
-| **Instalador** | `Bolsillo-Samsung-1.2.apk` | `Bolsillo-Xiaomi-1.2.apk` |
-| **Descarga** | [**Descargar para Samsung**](https://github.com/Danielfus06/bolsillo-android/releases/download/v1.2.0-samsung/Bolsillo-Samsung-1.2.apk) | [**Descargar para Xiaomi**](https://github.com/Danielfus06/bolsillo-android/releases/download/v1.2.0-xiaomi/Bolsillo-Xiaomi-1.2.apk) |
+| **Instalador** | `Bolsillo-Samsung-1.2.apk` | `Bolsillo-Xiaomi-1.3.apk` |
+| **Descarga** | [**Descargar para Samsung**](https://github.com/Danielfus06/bolsillo-android/releases/download/v1.2.0-samsung/Bolsillo-Samsung-1.2.apk) | [**Descargar para Xiaomi**](https://github.com/Danielfus06/bolsillo-android/releases/download/v1.3.0-xiaomi/Bolsillo-Xiaomi-1.3.apk) |
 | **Instrucciones** | [Guía Samsung S24](entrega/LEEME-Samsung-S24.md) | [Guía Xiaomi / HyperOS 3](entrega/LEEME-Xiaomi-Redmi-Note-13-Pro.md) |
-| **Código de la entrega** | [v1.2.0-samsung](https://github.com/Danielfus06/bolsillo-android/tree/v1.2.0-samsung) | [v1.2.0-xiaomi](https://github.com/Danielfus06/bolsillo-android/tree/v1.2.0-xiaomi) |
+| **Código de la entrega** | [v1.2.0-samsung](https://github.com/Danielfus06/bolsillo-android/tree/v1.2.0-samsung) | [v1.3.0-xiaomi](https://github.com/Danielfus06/bolsillo-android/tree/v1.3.0-xiaomi) |
 
 **Antes de actualizar: [cómo conservar tus gastos](entrega/ACTUALIZAR-SIN-PERDER-GASTOS.md).** No desinstales. Como copia de seguridad usa JSON; el CSV no se importa en Bolsillo.
 
-«Versión 1» y «versión 2» identifican las entregas por marca. Ambas descargan ahora la misma app **1.2**, con la misma firma y el mismo código; detecta el fabricante para mostrar su guía. Los nombres de los archivos permiten elegir la descarga por móvil. Los datos permanecen separados en cada dispositivo.
+«Versión 1» y «versión 2» identifican las entregas por marca. La descarga Samsung mantiene la app **1.2** local. La descarga Xiaomi incorpora **1.3**, con el mismo identificador y firma para actualizar sin perder gastos. El código actual de `main` corresponde a 1.3; las etiquetas conservan cada entrega.
 
 Las entregas históricas se conservan: [Samsung original 1.0](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.0.0) y [Xiaomi original 1.1](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.1.0). No se han reemplazado esos APK ni sus etiquetas.
 
-El repositorio y las descargas son **privados**; inicia sesión con una cuenta autorizada. No necesitas una cuenta para usar la app instalada.
+La visibilidad del repositorio no determina el acceso a los gastos: el historial compartido requiere iniciar sesión en la cuenta común de Bolsillo. Sin conectar una cuenta, la app sigue funcionando en modo local.
 
 ## Nuevo: Año y Siempre
 
@@ -56,7 +56,16 @@ El selector aparece en **Resumen** y **Gastos**. El total histórico incluye los
 
 ## Qué es Bolsillo
 
-**En preparación: historial compartido entre dos móviles con Supabase.** La base de datos y sus pruebas están en [la guía de configuración](supabase/README.md). Esta función todavía no está incluida en los APK 1.2: siguen guardando los datos únicamente en cada móvil.
+**Xiaomi 1.3: todos los gastos en los dos móviles.** Conecta la misma cuenta desde Ajustes y confirma la incorporación del historial local. Añadir, editar o eliminar se refleja en ambos tras sincronizar. [Cómo activar los gastos compartidos](entrega/COMPARTIR-GASTOS.md) · [Configuración de Supabase](supabase/README.md).
+
+Con la app abierta y conexión, se comprueban novedades cada ocho segundos; al reabrirla se envían los cambios pendientes. No hay un servicio permanente con la app cerrada. Los conflictos entre ediciones simultáneas se resuelven desde **Revisar cambios**.
+
+<div align="center">
+<img src="entrega/Compartido-movil-1.png" alt="Primer móvil con el historial compartido sincronizado" width="280">
+<img src="entrega/Compartido-movil-2.png" alt="Segundo móvil con el mismo total y gráfico" width="280">
+
+*Dos emuladores independientes con el mismo historial. Datos ficticios y servidor local de pruebas.*
+</div>
 
 Bolsillo nace de una idea sencilla: registrar un gasto debería llevar unos segundos. Abre la app, introduce el importe y el concepto, elige una categoría y confirma. El resumen mensual se actualiza al guardar.
 
@@ -72,6 +81,7 @@ Las dos entregas comparten el registro de gastos, las categorías, los gráficos
 | **Gráfico por categorías** | Ver el reparto del gasto y el porcentaje de cada categoría. |
 | **Evolución** | Comparar seis meses, los doce meses de un año o los años de todo el historial. |
 | **Historial** | Buscar por concepto, filtrar por categoría y editar o eliminar movimientos. |
+| **Gastos compartidos · Xiaomi 1.3** | Una cuenta común, cambios pendientes sin conexión y revisión de conflictos. |
 | **Copias de seguridad** | Exportar y restaurar gastos mediante archivos JSON. |
 | **Exportación CSV** | Llevar tus movimientos a una hoja de cálculo. |
 
@@ -95,7 +105,7 @@ flowchart LR
 ## Instalar en tu móvil
 
 1. En tu app actual, guarda una copia desde **Ajustes → Guardar copia de seguridad** (JSON).
-2. Descarga el APK **1.2** de tu marca en la tabla de arriba y pásalo al móvil.
+2. Descarga el APK de tu marca (**Samsung 1.2** o **Xiaomi 1.3**) en la tabla de arriba y pásalo al móvil.
 3. Abre el APK y elige **Actualizar**, sin desinstalar ni borrar datos.
 4. Abre Bolsillo y comprueba tus gastos. En **Resumen → Siempre** puedes ver el total acumulado.
 
@@ -106,8 +116,8 @@ Si Android rechaza la actualización, no desinstales para forzarla: conserva la 
 ## Tus datos se quedan contigo
 
 - Los gastos se guardan en una base de datos SQLite dentro del móvil.
-- La app funciona sin cuenta y no solicita permiso de Internet.
-- No incluye conexión con Notion ni sincronización entre dispositivos.
+- Sin conectar una cuenta, el historial sigue siendo local. Xiaomi 1.3 solicita Internet para la sincronización opcional.
+- No incluye conexión con Notion. Al vincular la cuenta en Xiaomi 1.3, los gastos se guardan también en Supabase y se comparten con los móviles de esa cuenta.
 - Las copias se crean manualmente desde **Ajustes → Guardar copia de seguridad**.
 - Al restaurar, se añaden los gastos nuevos y se conservan los existentes con el mismo identificador.
 
@@ -115,7 +125,7 @@ Si Android rechaza la actualización, no desinstales para forzarla: conserva la 
 
 ## Estado del proyecto
 
-**Dos entregas actualizadas:** versión 1 · Samsung y versión 2 · Xiaomi, ambas con app **1.2**, interfaz en español, moneda EUR y categorías fijas. Compatible con Android 8 o posterior y compilada contra Android API 35.
+**Dos entregas actualizadas:** versión 1 · Samsung y versión 2 · Xiaomi, Samsung con app **1.2** local y Xiaomi con app **1.3** y sincronización opcional, interfaz en español, moneda EUR y categorías fijas. Compatible con Android 8 o posterior y compilada contra Android API 35.
 
 Se han comprobado en un emulador Android el registro, la confirmación, los gráficos, la persistencia tras cerrar la app, la edición sin duplicados, la eliminación y la exportación/restauración JSON. También hay pruebas de importes y precisión en céntimos.
 
@@ -127,17 +137,18 @@ El proyecto usa Java y las herramientas del Android SDK directamente, sin Gradle
 
 Necesitas Windows, PowerShell, un JDK compatible, Android SDK Build Tools **35.0.0** y la plataforma **android-35**. El script utiliza el JDK incluido en Android Studio.
 
-La rama `main` contiene el código más reciente y la documentación de ambas entregas. Para reproducir una entrega concreta, usa su etiqueta: `v1.2.0-samsung` para Samsung o `v1.2.0-xiaomi` para Xiaomi; las etiquetas anteriores conservan el código original.
+La rama `main` contiene el código más reciente y la documentación de ambas entregas. Para reproducir una entrega concreta, usa su etiqueta: `v1.2.0-samsung` para Samsung o `v1.3.0-xiaomi` para Xiaomi; las etiquetas anteriores conservan el código original.
 
 1. Clona el repositorio.
 2. Ajusta las variables `$sdk` y `$jdk` al principio de `build.ps1` a las rutas de tu equipo.
-3. Ejecuta desde la raíz del proyecto:
+3. Prepara la configuración pública local indicada en [supabase/README.md](supabase/README.md).
+4. Ejecuta desde la raíz del proyecto:
 
 ```powershell
 .\build.ps1
 ```
 
-El script genera `entrega/Bolsillo-1.2.apk` y dos copias idénticas con nombre por marca: `Bolsillo-Samsung-1.2.apk` y `Bolsillo-Xiaomi-1.2.apk`. En la primera compilación se crea una clave local en `.private/`. Esa carpeta está excluida de Git: consérvala de forma privada para poder firmar futuras actualizaciones con la misma clave. Una compilación con otra clave no puede actualizar directamente la aplicación ya instalada desde las versiones de este repositorio.
+El script actual genera `entrega/Bolsillo-1.3.apk` y `entrega/Bolsillo-Xiaomi-1.3.apk`. Requiere `.private/supabase-public.json` con `url` HTTPS y `publishable_key`; consulta la guía de Supabase. La entrega Samsung 1.2 se conserva en su etiqueta. En la primera compilación se crea una clave local en `.private/`. Esa carpeta está excluida de Git: consérvala de forma privada para poder firmar futuras actualizaciones con la misma clave. Una compilación con otra clave no puede actualizar directamente la aplicación ya instalada desde las versiones de este repositorio.
 
 ## Estructura
 
@@ -174,6 +185,8 @@ java -cp build/tests PeriodTotalsTest
 Las pruebas de periodos cubren cambios de año, meses vacíos, años bisiestos, céntimos, grandes acumulados y gastos antiguos restaurados.
 
 `tests/android_periods.py` comprueba Mes, Año y Siempre, navegación por años, búsqueda del historial y conservación del periodo al girar la pantalla. Requiere un emulador de pruebas fechado en diciembre de 2026 y los seis registros ficticios descritos al comienzo del archivo. Se comprobó también que actualizar desde las entregas 1.0 y 1.1 conserva los gastos, sin desinstalar. Estas comprobaciones se realizaron en emulador, no en los teléfonos físicos.
+
+Las pruebas de sincronización están documentadas en [supabase/README.md](supabase/README.md). Incluyen PostgreSQL aislado, SQLite Android, dos emuladores, reintentos, conflictos, sesiones cifradas y conservación de cambios sin conexión. No se ha utilizado la cuenta real del propietario para estas pruebas.
 
 ## Inspiración
 
