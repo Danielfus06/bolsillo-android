@@ -1,5 +1,13 @@
 # Preparación del historial compartido
 
+## Preparación de ingresos y balance · próxima app 1.4
+
+Si ya configuraste la sincronización 1.3, ejecuta ahora **solo** [002_income_balance.sql](002_income_balance.sql) completo en **SQL Editor → New query → Run**. Debe terminar con `Success. No rows returned`. Conserva todos los gastos, cuentas y operaciones pendientes; no es necesario volver a ejecutar 001.
+
+Esta migración añade el tipo de movimiento y la conexión `bolsillo_sync_v2`. La app 1.3 sigue mostrando y compartiendo únicamente gastos; los ingresos se verán al instalar la próxima app 1.4 en ambos móviles. Los recibos de operaciones anteriores se conservan para no duplicar envíos pendientes durante la actualización.
+
+Para un proyecto nuevo, ejecuta primero 001 y después 002. No vuelvas a ejecutar 001 después de 002: volvería a instalar la función de sincronización antigua.
+
 **Estado: integrado en Xiaomi 1.3.** Los APK históricos 1.2 siguen siendo locales. Ejecutar este SQL no sube gastos por sí solo: cada móvil debe conectar y confirmar la cuenta desde Ajustes en la nueva app. Consulta la [guía de uso compartido](../entrega/COMPARTIR-GASTOS.md).
 
 El diseño inicial utiliza una cuenta de acceso de Bolsillo común para los dos teléfonos. Esta cuenta es distinta de la cuenta de administración de Supabase. Ambos teléfonos verán todo su historial, incluidos los cambios y eliminaciones. No hay un apartado de gastos personales.

@@ -96,5 +96,30 @@ try {
   same((await sync()).expenses.length, 1); // The complete batch is atomic.
   r = await sync([valid]);
   same(r.expenses.length, 2);
-  console.log(`PASS: ${checks} checks (authentication, isolation, retries, conflicts, deletion, validation, atomicity)`);
+  // Upgrade a populated server without dropping legacy receipts or expenses.
+  await db.exec('reset role');
+  const incomeMigration=await readFile('supabase/002_income_balance.sql','utf8');
+  await db.exec(incomeMigration);await db.exec(incomeMigration);
+  async function sync2(ops=[]) {return (await db.query('select public.bolsillo_sync_v2($1::jsonb) as data',[JSON.stringify(ops)])).rows[0].data;}
+  await login('', 'anon');await denied(()=>sync2());
+  await login(a);
+  same((await sync2()).protocol,2);same((await sync2()).expenses.length,2);
+  same((await sync()).protocol,1);same((await sync([first])).expenses.length,2);
+  same((await sync2([{...valid,kind:'expense'}])).receipts[0].status,'applied');
+  const salary=expense({kind:'income',concept:'Nómina',cents:100000});
+  r=await sync2([salary]);same(r.expenses.find(e=>e.id===salary.id).kind,'income');
+  same((await sync()).expenses.length,2); // 1.3 never mistakes salary for spending.
+  same((await sync2([salary])).expenses.length,3);
+  await denied(()=>sync2([{...salary,kind:'expense'}]));
+  await denied(()=>sync2([expense({kind:'income',category:6})]));
+  await denied(()=>sync2([expense({kind:'unknown'})]));
+  await denied(()=>sync2([expense({kind:null})]));
+  await denied(()=>sync([expense({kind:'income'})]));
+  r=await sync([{op_id:randomUUID(),id:salary.id,base_version:1,deleted:true}]);
+  same(r.receipts[0].status,'conflict');same((await sync2()).expenses.find(e=>e.id===salary.id).deleted,false);
+  r=await sync2([expense({id:salary.id,base_version:1,kind:'expense'})]);same(r.receipts[0].status,'conflict');
+  r=await sync2([{op_id:randomUUID(),id:salary.id,base_version:1,deleted:true,kind:'income'}]);
+  same(r.expenses.find(e=>e.id===salary.id).deleted,true);
+  await login(b);same((await sync2()).expenses.length,1);
+  console.log(`PASS: ${checks} checks (authentication, isolation, retries, conflicts, deletion, validation, atomicity, income migration, legacy compatibility)`);
 } finally { await db.close(); }
