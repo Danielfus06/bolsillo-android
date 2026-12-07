@@ -21,3 +21,16 @@ jobs:
         run: java -cp build/tests MoneyTest
       - name: Validar resumen mensual, anual e histórico
         run: java -cp build/tests PeriodTotalsTest
+
+  shared-database:
+    name: Permisos y sincronización compartida
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar PostgreSQL aislado de pruebas
+        run: npm install --prefix build/db-tests --no-audit --no-fund @electric-sql/pglite@0.6.2
+      - name: Validar aislamiento, reintentos y conflictos
+        run: node tests/supabase_sync.mjs

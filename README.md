@@ -56,6 +56,8 @@ El selector aparece en **Resumen** y **Gastos**. El total histórico incluye los
 
 ## Qué es Bolsillo
 
+**En preparación: historial compartido entre dos móviles con Supabase.** La base de datos y sus pruebas están en [la guía de configuración](supabase/README.md). Esta función todavía no está incluida en los APK 1.2: siguen guardando los datos únicamente en cada móvil.
+
 Bolsillo nace de una idea sencilla: registrar un gasto debería llevar unos segundos. Abre la app, introduce el importe y el concepto, elige una categoría y confirma. El resumen mensual se actualiza al guardar.
 
 Las dos entregas comparten el registro de gastos, las categorías, los gráficos y las copias de seguridad. Ambas incorporan las vistas anual e histórica y mantienen las guías de acceso rápido para cada marca.
