@@ -121,5 +121,19 @@ try {
   r=await sync2([{op_id:randomUUID(),id:salary.id,base_version:1,deleted:true,kind:'income'}]);
   same(r.expenses.find(e=>e.id===salary.id).deleted,true);
   await login(b);same((await sync2()).expenses.length,1);
+  await db.exec('reset role');
+  const peopleMigration=await readFile('supabase/003_income_people.sql','utf8');
+  await db.exec(peopleMigration);await db.exec(peopleMigration);
+  await login(a);
+  same((await sync2()).expenses.find(e=>e.id===salary.id).category,0);
+  for(const category of [6,7,8,9]) {
+    const movement=expense({kind:'income',category});
+    const result=await sync2([movement]);
+    same(result.expenses.find(e=>e.id===movement.id).category,category);
+    same((await sync2([movement])).receipts[0].status,'applied');
+  }
+  await denied(()=>sync2([expense({kind:'income',category:10})]));
+  await denied(()=>sync2([expense({kind:'expense',category:9})]));
+  same((await sync()).expenses.every(e=>e.kind==='expense'),true);
   console.log(`PASS: ${checks} checks (authentication, isolation, retries, conflicts, deletion, validation, atomicity, income migration, legacy compatibility)`);
 } finally { await db.close(); }
