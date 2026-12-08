@@ -41,6 +41,9 @@ public class PeriodTotalsTest {
   PeriodTotals spentOnly=new PeriodTotals(0,YearMonth.of(2026,1),9);spentOnly.add("2026-01-01",100,8);eq(spentOnly.balance(),-100);
   eq(new PeriodTotals(1,YearMonth.now(),9).balance(),0);
   large.add("2020-01-01",999999999L,0,true);eq(large.balance(),-3999999996L);
+  PeriodTotals people=new PeriodTotals(2,YearMonth.now(),9);
+  for(int category=6;category<=9;category++){people.add("2026-12-01",100,category,true);eq(people.incomeCategories[category],100);}
+  eq(people.balance(),400);people.add("2026-12-01",50,0,true);eq(people.incomeCategories[0],50);eq(people.balance(),450);
   System.out.println("PASS: expense/income/balance by month/year/all, no monthly carry, negative/empty balances, categories, cents, leap day and large totals");
  }
 }

@@ -57,6 +57,14 @@ public class SyncInstrumentation extends Instrumentation {
    // A draft's original revision is retained even if a background pull advances it.
    long viewed=a.version(duplicate);b.save(e(duplicate,"Cambio mientras A tiene formulario",1300));push(b);pull(a);
    a.save(e(duplicate,"Formulario antiguo",1400),viewed);push(a);check(a.conflicts()==1,"stale open draft conflicts instead of silently overwriting");a.resolve(duplicate,false);
+   for(int category=6;category<=9;category++){
+    String personId=UUID.randomUUID().toString();a.save(new ExpenseDb.Entry(personId,"Ingreso persona",100,category,"2026-12-08","income"));push(a);pull(b);
+    check(b.remote(personId).getInt("category")==category,"person category synchronizes unchanged");
+    check(BackupCodec.decode(BackupCodec.encode(b.all())).stream().anyMatch(x->x.id.equals(personId)&&x.kind.equals("income")),"person category survives backup");
+    b.save(new ExpenseDb.Entry(personId,"Cambio persona",200,category==6?7:6,"2025-01-01","income"));push(b);pull(a);
+    check(a.remote(personId).getString("date").equals("2025-01-01")&&a.remote(personId).getInt("category")== (category==6?7:6),"person category and date edit synchronize");
+    b.delete(personId);push(b);pull(a);check(a.remote(personId).getBoolean("deleted"),"person income deletion synchronizes");
+   }
    String salary=UUID.randomUUID().toString();a.save(new ExpenseDb.Entry(salary,"Nómina prueba",100000,0,"2026-12-07","income"));push(a);pull(b);
    check(b.remote(salary).getString("kind").equals("income"),"income synchronizes with its type");
    check(b.all().stream().anyMatch(x->x.id.equals(salary)&&x.kind.equals("income")&&x.cents==100000),"SQLite preserves income and amount");

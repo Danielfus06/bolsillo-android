@@ -6,9 +6,9 @@ Si ya configuraste la sincronización 1.3, ejecuta ahora **solo** [002_income_ba
 
 Esta migración añade el tipo de movimiento y la conexión `bolsillo_sync_v2`. La app 1.3 sigue mostrando y compartiendo únicamente gastos; los ingresos se verán al instalar la app 1.4 en ambos móviles. Los recibos de operaciones anteriores se conservan para no duplicar envíos pendientes durante la actualización.
 
-Para un proyecto nuevo, ejecuta primero 001 y después 002. No vuelvas a ejecutar 001 después de 002: volvería a instalar la función de sincronización antigua.
+Para un proyecto nuevo, ejecuta 001, 002 y 003 en ese orden. No vuelvas a ejecutar 001 después de 002: volvería a instalar la función de sincronización antigua.
 
-**Estado: integrado en Xiaomi 1.4, con ingresos y gastos.** Los APK históricos 1.2 siguen siendo locales. Ejecutar este SQL no sube gastos por sí solo: cada móvil debe conectar y confirmar la cuenta desde Ajustes en la nueva app. Consulta la [guía de uso compartido](../entrega/COMPARTIR-GASTOS.md).
+**Estado: integrado en Xiaomi 1.5, con ingresos y gastos.** Los APK históricos 1.2 siguen siendo locales. Ejecutar este SQL no sube gastos por sí solo: cada móvil debe conectar y confirmar la cuenta desde Ajustes en la nueva app. Consulta la [guía de uso compartido](../entrega/COMPARTIR-GASTOS.md).
 
 El diseño inicial utiliza una cuenta de acceso de Bolsillo común para los dos teléfonos. Esta cuenta es distinta de la cuenta de administración de Supabase. Ambos teléfonos verán todo su historial, incluidos los cambios y eliminaciones. No hay un apartado de gastos personales.
 
@@ -27,7 +27,7 @@ Después, crea la cuenta común desde **Authentication → Users → Add user �
 
 - Dirección: `POST /rest/v1/rpc/bolsillo_sync_v2` (1.4); `bolsillo_sync` se conserva para 1.3, con clave pública en `apikey` y sesión de usuario en `Authorization: Bearer …`.
 - Cuerpo: `{"p_operations":[]}` para consultar; hasta 100 operaciones por solicitud para escribir.
-- Cada operación nueva contiene `kind` (`expense` o `income`) y `op_id` UUID estable durante todos los reintentos, `id` UUID del gasto, `base_version` y `deleted` booleano. Crear o editar también requiere `concept`, `cents` entero, `category` entero de 0 a 8 para gastos o de 0 a 5 para ingresos y `date` ISO `YYYY-MM-DD`.
+- Cada operación nueva contiene `kind` (`expense` o `income`) y `op_id` UUID estable durante todos los reintentos, `id` UUID del gasto, `base_version` y `deleted` booleano. Crear o editar también requiere `concept`, `cents` entero, `category` entero de 0 a 8 para gastos o de 0 a 9 para ingresos desde 003 y `date` ISO `YYYY-MM-DD`.
 - Los gastos nuevos usan `base_version: 0`. Las ediciones y eliminaciones usan la versión recibida del servidor. El servidor aumenta la versión cuando acepta un cambio.
 - La respuesta contiene `protocol: 2`, `owner_id`, `receipts` por operación (`applied` o `conflict`) y una instantánea completa de `expenses`, incluidos los registros eliminados con `deleted: true`.
 - El cliente debe conservar operaciones pendientes localmente y sus identificadores hasta recibir confirmación. Un reintento idéntico no duplica el gasto ni vuelve a aplicar una edición. Reutilizar un `op_id` con datos distintos se rechaza.
@@ -42,7 +42,7 @@ La aplicación vincula su copia local a `owner_id` y rechaza el acceso con otra 
 
 Las tablas no conceden lectura ni escritura directa a los roles de la API. Tienen RLS activado. La función privada valida `auth.uid()` y nunca acepta un propietario elegido por el cliente. La entrada pública utiliza los permisos del usuario; únicamente las sesiones autenticadas pueden ejecutarla. No hay credenciales en este directorio.
 
-`tests/supabase_sync.mjs` ejecuta 60 comprobaciones en PostgreSQL aislado mediante PGlite, con identidades ficticias: acceso anónimo denegado, separación de cuentas, visibilidad compartida, duplicados por reintento, conflictos, eliminación, importes y fechas inválidos, y rollback de lotes. Se ejecuta también en GitHub. Este entorno simula el contrato de autenticación; no sustituye las pruebas posteriores de JWT y Android contra el proyecto Supabase real.
+`tests/supabase_sync.mjs` ejecuta 72 comprobaciones en PostgreSQL aislado mediante PGlite, con identidades ficticias: acceso anónimo denegado, separación de cuentas, visibilidad compartida, duplicados por reintento, conflictos, eliminación, importes y fechas inválidos, y rollback de lotes. Se ejecuta también en GitHub. Este entorno simula el contrato de autenticación; no sustituye las pruebas posteriores de JWT y Android contra el proyecto Supabase real.
 
 ```powershell
 npm install --prefix build/db-tests --no-audit --no-fund @electric-sql/pglite@0.6.2
@@ -80,3 +80,9 @@ Las pruebas instrumentadas usan archivos SQLite separados (`sync-test-a.db` y `s
 **No publicar `build/Bolsillo-test.apk`.** Es depurable y permite HTTP solo para las pruebas. Compila sin `-TestBuild` para generar la entrega firmada con la configuración HTTPS real. Las pruebas locales no validan por sí solas las credenciales de la cuenta real ni el comportamiento de HyperOS físico.
 
 El tipo de un movimiento es inmutable en el servidor: un UUID de gasto no puede convertirse en ingreso. El formulario fija el tipo al editar. Los recibos heredados sin `kind` se interpretan como gastos para conservar los reintentos de 1.3. `tests/android_income.py` comprueba el ejemplo 1000 − 100 = 900 en dos emuladores, edición y eliminación de ingresos, balance negativo y reconexión.
+
+## Categorías por persona · Xiaomi 1.5
+
+Después de 002, ejecuta `003_income_people.sql`. Amplía únicamente las restricciones de categoría, sin modificar filas, cuentas, recibos ni funciones. No vuelvas a ejecutar 001 o 002. Actualiza ambos móviles a 1.5 antes de usar las categorías nuevas.
+
+Los IDs de ingresos 0 y 1 permanecen sin asignar; 2..5 conservan su significado. Se añaden 6=Nómina Jesús, 7=Nómina Ivana, 8=Extra Jesús y 9=Extra Ivana. Los gastos siguen limitados a 0..8. La sincronización conserva protocolo 2. La app 1.4 no admite las categorías nuevas.

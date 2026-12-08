@@ -15,7 +15,7 @@ public final class PeriodTotals {
  public int count;
  public int incomeCount;
  public final long[] categories;
- public final long[] incomeCategories=new long[6];
+ public final long[] incomeCategories=new long[10];
  public final SortedMap<String,Long> buckets=new TreeMap<>();
  public final SortedMap<String,Long> incomeBuckets=new TreeMap<>();
  public LocalDate first,last;

@@ -9,6 +9,7 @@ const owner='11111111-1111-4111-8111-111111111111';
 await db.exec(`create role anon nologin;create role authenticated nologin;create schema auth;create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema auth to authenticated;grant execute on function auth.uid() to authenticated;insert into auth.users values ('${owner}');`);
 await db.exec(await readFile('supabase/001_shared_expenses.sql','utf8'));
 await db.exec(await readFile('supabase/002_income_balance.sql','utf8'));
+await db.exec(await readFile('supabase/003_income_people.sql','utf8'));
 let queue=Promise.resolve();let available=true;let refreshes=0;
 const server=http.createServer(async(req,res)=>{
  let raw='';for await(const chunk of req)raw+=chunk;

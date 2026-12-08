@@ -57,3 +57,9 @@ El propietario pidió el 23 de noviembre de 2026 presentar dos versiones separad
 - Balance = ingresos menos gastos del periodo. No arrastrar saldos anteriores en la vista mensual; Siempre incluye todo el historial. Mantener cálculos en céntimos enteros y admitir balances negativos.
 - Las copias JSON v2 incluyen el tipo; importar también v1 como gastos. Nunca interpretar un ingreso como gasto al restaurar o sincronizar.
 - Ejecutar MoneyTest, PeriodTotalsTest, supabase_sync.mjs, SyncInstrumentation y android_income.py para cambios en esta funcionalidad.
+
+## Xiaomi 1.5: ingresos por persona
+
+- Entrega `v1.5.0-xiaomi`, versionName 1.5, versionCode 6. Mantener Samsung 1.2 y etiquetas históricas.
+- IDs de ingresos inmutables: 0=Nómina sin asignar, 1=Extra sin asignar, 2..5 sin cambios, 6=Nómina Jesús, 7=Nómina Ivana, 8=Extra Jesús, 9=Extra Ivana. Nunca atribuir automáticamente registros anteriores a una persona.
+- Supabase requiere 003 después de 002. No repetir 001 ni 002. Ambos móviles deben usar 1.5 para admitir nuevas categorías. SQLite permanece en esquema 3; JSON en v2.

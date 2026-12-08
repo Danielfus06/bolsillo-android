@@ -1,4 +1,4 @@
-# Ingresos, gastos y balance · Xiaomi 1.4
+# Ingresos, gastos y balance · Xiaomi 1.5
 
 Ahora puedes registrar dinero que entra, además de lo que gastas. Por ejemplo: **1.000 € de ingresos − 100 € de gastos = 900 € de balance**.
 
@@ -6,10 +6,16 @@ Ahora puedes registrar dinero que entra, además de lo que gastas. Por ejemplo: 
 
 1. En **Añadir**, elige **Ingreso**.
 2. Introduce el importe, el concepto y la fecha.
-3. Elige una categoría: **Nómina, Trabajo extra, Ventas, Regalos, Reembolsos u Otros ingresos**.
+3. Elige una categoría: **Nómina Jesús, Nómina Ivana, Extra Jesús, Extra Ivana, Ventas, Regalos, Reembolsos u Otros ingresos**.
 4. Pulsa **Revisar ingreso → Guardar**.
 
 Para un gasto, elige **Gasto** y usa las categorías habituales. Introduce siempre un importe positivo; el tipo indica si se suma como ingreso o se resta como gasto. El tipo se elige al crear el movimiento. Para corregir un movimiento creado con el tipo equivocado, elimínalo y vuelve a registrarlo con el tipo correcto.
+
+## Ingresos anteriores y edición
+
+Las nóminas y extras anteriores permanecen **sin asignar**; no se atribuyen automáticamente a ninguna persona. En **Movimientos → Ingresos → Siempre**, toca el registro y pulsa **Editar** para elegir la persona, cambiar importe, concepto o fecha. También puedes eliminarlo. Todo se refleja en el balance compartido.
+
+Actualiza ambos móviles a **1.5** antes de guardar categorías por persona: 1.4 no admite estas categorías. Las copias JSON con las nuevas categorías también requieren 1.5 o posterior.
 
 ## Tres vistas en Resumen
 
@@ -31,19 +37,20 @@ El balance mensual es la diferencia **de ese mes**; no arrastra el saldo de mese
 
 En **Movimientos**, filtra por **Todos**, **Gastos** o **Ingresos**, además del periodo, categoría y búsqueda por concepto. Los totales de esa pantalla corresponden a los filtros elegidos. Puedes editar o eliminar tanto ingresos como gastos.
 
-Con la cuenta común ya conectada, los ingresos se comparten igual que los gastos. Instala **1.4 en los dos móviles** para que ambos vean ingresos y balance. La app 1.3 sigue compartiendo gastos, pero no muestra ingresos ni los interpreta como gastos.
+Con la cuenta común ya conectada, los ingresos se comparten igual que los gastos. Instala **1.5 en los dos móviles** para que ambos vean ingresos y balance. La app 1.3 sigue compartiendo gastos, pero no muestra ingresos ni los interpreta como gastos.
 
 ## Actualizar sin perder datos
 
 1. Guarda una copia **JSON** desde Ajustes en cada móvil y comprueba los cambios pendientes.
 2. En Supabase, ejecuta completo [002_income_balance.sql](../supabase/002_income_balance.sql) en **SQL Editor → New query → Run**, si todavía no lo has hecho. Si ya terminó con `Success`, no necesitas repetirlo. No vuelvas a ejecutar 001.
-3. Instala `Bolsillo-Xiaomi-1.4.apk` encima de la app actual, **sin desinstalar ni borrar datos**.
-4. Se conservan los gastos existentes, la cuenta vinculada, la sesión y los envíos pendientes. Los movimientos antiguos siguen siendo gastos.
-5. Comprueba **Resumen → Siempre → Balance** y el estado de sincronización en ambos móviles.
+3. Ejecuta [003_income_people.sql](../supabase/003_income_people.sql) una vez después de 002. No repitas 001 ni 002 si ya estaban aplicados.
+4. Instala `Bolsillo-Xiaomi-1.5.apk` encima de la app actual, **sin desinstalar ni borrar datos**.
+5. Se conservan los gastos existentes, la cuenta vinculada, la sesión y los envíos pendientes. Los movimientos antiguos siguen siendo gastos.
+6. Comprueba **Resumen → Siempre → Balance** y el estado de sincronización en ambos móviles.
 
 ## Copias y exportación
 
-Las copias JSON nuevas incluyen el tipo de cada movimiento y permiten restaurar ingresos y gastos. La versión 1.4 también lee tus copias JSON antiguas, que contienen solo gastos. Las apps anteriores no pueden restaurar las copias nuevas: utiliza 1.4 o posterior para ello.
+Las copias JSON nuevas incluyen el tipo de cada movimiento y permiten restaurar ingresos y gastos. La versión 1.5 también lee tus copias JSON antiguas, que contienen solo gastos. Las apps anteriores no pueden restaurar las copias nuevas: utiliza 1.5 o posterior cuando incluyan categorías por persona.
 
 El CSV incluye una columna **Tipo** para distinguir ingresos de gastos. Es una exportación para hojas de cálculo; no se importa en Bolsillo. Actualizar normalmente no requiere restaurar ni importar ningún archivo.
 

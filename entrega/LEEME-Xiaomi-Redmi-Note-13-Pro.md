@@ -1,8 +1,8 @@
 # Versión 2 · Xiaomi Redmi Note 13 Pro 5G · HyperOS 3
 
-Entrega Xiaomi actualizada. Versión interna de Android: **1.4**. Instalador: **Bolsillo-Xiaomi-1.4.apk**.
+Entrega Xiaomi actualizada. Versión interna de Android: **1.5**. Instalador: **Bolsillo-Xiaomi-1.5.apk**.
 
-[Descargar versión 2 · Xiaomi](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.4.0-xiaomi) · [Volver a las dos versiones](../README.md)
+[Descargar versión 2 · Xiaomi](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.5.0-xiaomi) · [Volver a las dos versiones](../README.md)
 
 Esta versión conserva el registro, las categorías, los gráficos, las copias y los accesos rápidos de Bolsillo, y añade el historial compartido mediante Supabase. La entrega Samsung 1.2 se mantiene separada en la portada del proyecto.
 
@@ -18,7 +18,7 @@ En **Resumen** y **Gastos**, elige **Mes**, **Año** o **Siempre**. «Año» agr
 
 ## Instalar
 
-1. Descarga `Bolsillo-Xiaomi-1.4.apk` desde [la actualización 1.4](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.4.0-xiaomi). También puedes pasar el APK del ordenador al teléfono por USB o Quick Share.
+1. Descarga `Bolsillo-Xiaomi-1.5.apk` desde [la actualización 1.4](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.5.0-xiaomi). También puedes pasar el APK del ordenador al teléfono por USB o Quick Share.
 2. En el Redmi, abre el APK desde el gestor de archivos y sigue las indicaciones de Android.
 3. Abre Bolsillo. No necesita cuenta ni conexión para registrar gastos.
 
@@ -77,3 +77,7 @@ Referencia de Xiaomi sobre ajustes y accesibilidad, cuyas funciones varían seg�
 ## Ingresos y balance
 
 La actualización 1.4 añade ingresos y balance a Mes, Año y Siempre. Consulta la [guía de ingresos](INGRESOS-Y-BALANCE.md) para actualizar Supabase, instalar en los dos móviles y conservar el historial. En Resumen puedes elegir Balance, Gastos o Ingresos; el listado se llama Movimientos.
+
+## Categorías por persona en 1.5
+
+Actualiza ambos móviles a 1.5. Ejecuta [003_income_people.sql](../supabase/003_income_people.sql) una vez después de 002, sin repetir migraciones anteriores. Los nuevos botones son Nómina Jesús, Nómina Ivana, Extra Jesús y Extra Ivana. Los registros anteriores quedan sin asignar hasta que los edites.

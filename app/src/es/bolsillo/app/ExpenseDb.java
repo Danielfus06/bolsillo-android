@@ -47,7 +47,7 @@ public final class ExpenseDb extends SQLiteOpenHelper {
   String kind=j.optString("kind","expense");if(!kind.equals("expense")&&!kind.equals("income"))throw new IllegalArgumentException("Tipo no válido");
   String id=j.getString("id"),name=j.getString("concept"),date=j.getString("date");UUID.fromString(id);
   LocalDate parsed=LocalDate.parse(date);long cents=j.getLong("cents");int cat=j.getInt("category");
-  if(!parsed.toString().equals(date)||parsed.getYear()<1||parsed.getYear()>9999||name.trim().isEmpty()||name.length()>120||cents<1||cents>999999999L||cat<0||cat>(kind.equals("income")?5:8))throw new IllegalArgumentException("Gasto remoto no válido");
+  if(!parsed.toString().equals(date)||parsed.getYear()<1||parsed.getYear()>9999||name.trim().isEmpty()||name.length()>120||cents<1||cents>999999999L||cat<0||cat>(kind.equals("income")?9:8))throw new IllegalArgumentException("Gasto remoto no válido");
   return new Entry(id,name,cents,cat,date,kind);
  }
  private Entry find(SQLiteDatabase d,String id){try(Cursor c=d.rawQuery("SELECT id,concept,cents,category,date,kind FROM expenses WHERE id=?",new String[]{id})){return c.moveToFirst()?new Entry(c.getString(0),c.getString(1),c.getLong(2),c.getInt(3),c.getString(4),c.getString(5)):null;}}
