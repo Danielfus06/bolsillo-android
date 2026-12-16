@@ -1,4 +1,7 @@
-# Ingresos, gastos y balance · Xiaomi 1.5
+# Ingresos, gastos y balance · Xiaomi 1.6
+
+**Si ya usas Xiaomi 1.5**, guarda una copia JSON y abre el APK 1.6 en cada móvil. Pulsa **Actualizar** sin desinstalar. No necesitas repetir ningún paso de Supabase. El modo oscuro sigue el ajuste de Android. Para editar o eliminar, toca la fila del movimiento marcada con un lápiz.
+
 
 Ahora puedes registrar dinero que entra, además de lo que gastas. Por ejemplo: **1.000 € de ingresos − 100 € de gastos = 900 € de balance**.
 
@@ -15,7 +18,7 @@ Para un gasto, elige **Gasto** y usa las categorías habituales. Introduce siemp
 
 Las nóminas y extras anteriores permanecen **sin asignar**; no se atribuyen automáticamente a ninguna persona. En **Movimientos → Ingresos → Siempre**, toca el registro y pulsa **Editar** para elegir la persona, cambiar importe, concepto o fecha. También puedes eliminarlo. Todo se refleja en el balance compartido.
 
-Actualiza ambos móviles a **1.5** antes de guardar categorías por persona: 1.4 no admite estas categorías. Las copias JSON con las nuevas categorías también requieren 1.5 o posterior.
+Actualiza ambos móviles a **1.6** antes de guardar categorías por persona: 1.4 no admite estas categorías. Las copias JSON con las nuevas categorías también requieren 1.5 o posterior.
 
 ## Tres vistas en Resumen
 
@@ -44,7 +47,7 @@ Con la cuenta común ya conectada, los ingresos se comparten igual que los gasto
 1. Guarda una copia **JSON** desde Ajustes en cada móvil y comprueba los cambios pendientes.
 2. En Supabase, ejecuta completo [002_income_balance.sql](../supabase/002_income_balance.sql) en **SQL Editor → New query → Run**, si todavía no lo has hecho. Si ya terminó con `Success`, no necesitas repetirlo. No vuelvas a ejecutar 001.
 3. Ejecuta [003_income_people.sql](../supabase/003_income_people.sql) una vez después de 002. No repitas 001 ni 002 si ya estaban aplicados.
-4. Instala `Bolsillo-Xiaomi-1.5.apk` encima de la app actual, **sin desinstalar ni borrar datos**.
+4. Instala `Bolsillo-Xiaomi-1.6.apk` encima de la app actual, **sin desinstalar ni borrar datos**.
 5. Se conservan los gastos existentes, la cuenta vinculada, la sesión y los envíos pendientes. Los movimientos antiguos siguen siendo gastos.
 6. Comprueba **Resumen → Siempre → Balance** y el estado de sincronización en ambos móviles.
 

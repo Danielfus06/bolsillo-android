@@ -1,11 +1,14 @@
 # Un historial común en los dos móviles
 
-La entrega **Xiaomi 1.5** permite usar una cuenta común de Bolsillo en dos móviles. Ambos pueden añadir, editar y eliminar gastos. Los totales de Mes, Año y Siempre incluyen el mismo historial una vez sincronizado.
+**Si ya usas Xiaomi 1.5**, guarda una copia JSON y abre el APK 1.6 en cada móvil. Pulsa **Actualizar** sin desinstalar. No necesitas repetir ningún paso de Supabase. El modo oscuro sigue el ajuste de Android. Para editar o eliminar, toca la fila del movimiento marcada con un lápiz.
+
+
+La entrega **Xiaomi 1.6** permite usar una cuenta común de Bolsillo en dos móviles. Ambos pueden añadir, editar y eliminar gastos. Los totales de Mes, Año y Siempre incluyen el mismo historial una vez sincronizado.
 
 ## Activarlo sin perder lo que ya tienes
 
 1. En cada móvil que ya tenga gastos, guarda una copia desde **Ajustes → Guardar copia de seguridad**. Es un archivo JSON, no CSV.
-2. Instala `Bolsillo-Xiaomi-1.5.apk` **encima de la app actual**, sin desinstalar ni borrar datos. En el segundo móvil puedes instalarla por primera vez.
+2. Instala `Bolsillo-Xiaomi-1.6.apk` **encima de la app actual**, sin desinstalar ni borrar datos. En el segundo móvil puedes instalarla por primera vez.
 3. En el primer móvil, abre **Ajustes → Historial compartido → Conectar cuenta común**.
 4. Introduce el correo y la contraseña de la cuenta creada en **Supabase → Authentication → Users**. No uses la contraseña de administración de Supabase.
 5. Revisa la explicación y pulsa **Compartir historial**. Los gastos locales se incorporan a la cuenta común y se descargan los que ya existan. Espera al mensaje **Sincronizado**.
@@ -56,4 +59,4 @@ La actualización 1.4 añade ingresos y balance a Mes, Año y Siempre. Consulta 
 
 ## Categorías por persona en 1.5
 
-Actualiza ambos móviles a 1.5. Ejecuta [003_income_people.sql](../supabase/003_income_people.sql) una vez después de 002, sin repetir migraciones anteriores. Los nuevos botones son Nómina Jesús, Nómina Ivana, Extra Jesús y Extra Ivana. Los registros anteriores quedan sin asignar hasta que los edites.
+Si ya utilizabas la versión 1.5, no necesitas ejecutar nada. Para instalar desde una versión anterior con 002 ya aplicado, ejecuta [003_income_people.sql](../supabase/003_income_people.sql) una vez después de 002, sin repetir migraciones anteriores. Los nuevos botones son Nómina Jesús, Nómina Ivana, Extra Jesús y Extra Ivana. Los registros anteriores quedan sin asignar hasta que los edites.

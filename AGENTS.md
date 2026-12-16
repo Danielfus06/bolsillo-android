@@ -63,3 +63,8 @@ El propietario pidió el 23 de noviembre de 2026 presentar dos versiones separad
 - Entrega `v1.5.0-xiaomi`, versionName 1.5, versionCode 6. Mantener Samsung 1.2 y etiquetas históricas.
 - IDs de ingresos inmutables: 0=Nómina sin asignar, 1=Extra sin asignar, 2..5 sin cambios, 6=Nómina Jesús, 7=Nómina Ivana, 8=Extra Jesús, 9=Extra Ivana. Nunca atribuir automáticamente registros anteriores a una persona.
 - Supabase requiere 003 después de 002. No repetir 001 ni 002. Ambos móviles deben usar 1.5 para admitir nuevas categorías. SQLite permanece en esquema 3; JSON en v2.
+
+## Xiaomi 1.6 · Diseño y temas
+
+- Entrega Xiaomi 1.6 con código 7 y etiqueta v1.6.0-xiaomi. Samsung conserva 1.2. Se mantienen los protocolos, el esquema y los IDs de 1.5.
+- El tema sigue el modo de Android. Verificar el formulario, el balance, los movimientos y los ajustes en ambos temas. Las capturas del README solo muestran datos ficticios.

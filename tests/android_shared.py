@@ -21,7 +21,7 @@ class Phone:
  def texts(self):return [n.get('text','') for n in self.tree().iter('node')]
  def click(self,label):
   for attempt in range(4):
-   nodes=list(self.tree().iter('node'));n=next((n for n in nodes if n.get('text','').casefold()==label.casefold() or n.get('content-desc','')==label),None)
+   nodes=list(self.tree().iter('node'));n=next((n for n in (reversed(nodes) if label in ('Resumen','Movimientos','Ajustes','Añadir') else nodes) if n.get('text','').casefold()==label.casefold() or n.get('content-desc','')==label),None)
    if n is not None:break
    bounds=next(n.get('bounds') for n in nodes if n.get('bounds')!='[0,0][0,0]');x,y,w,h=map(int,re.findall(r'\d+',bounds));self.adb('shell','input','swipe',str(w//2),str(int(h*.8)),str(w//2),str(int(h*.3)),'350');time.sleep(.4)
   assert n is not None, (self.serial,label,[n.get('text') for n in nodes])
@@ -33,12 +33,12 @@ class Phone:
    time.sleep(1)
   raise AssertionError((self.serial,'Missing '+text,self.texts()))
  def connect(self):
-  self.click('⚙ Ajustes')
+  self.click('Ajustes')
   if 'Sincronizar ahora' in self.texts():self.click('Sincronizar ahora');self.wait('Sincronizado');return
   self.click('Conectar cuenta común');self.type('Correo de Bolsillo','prueba@example.invalid');self.type('Contraseña de Bolsillo','SoloPrueba123!');self.click('Entrar');self.wait('Compartir todo el historial');self.click('Compartir historial');self.wait('Sincronizado')
  def add(self,name,amount):
-  self.click('＋ Añadir');self.type('0,00',amount);self.type('¿En qué has gastado?',name.replace(' ','%s'));self.click('Revisar gasto  →');self.click('Guardar')
- def history(self):self.click('≡ Movimientos');self.click('Siempre')
+  self.click('Añadir');self.type('0,00',amount);self.type('¿En qué has gastado?',name.replace(' ','%s'));self.click('Revisar gasto  →');self.click('Guardar')
+ def history(self):self.click('Movimientos');self.click('Siempre')
  def snapshot(self,name):
   data=subprocess.check_output([ADB,'-s',self.serial,'exec-out','screencap','-p']);Path('analysis',name).write_bytes(data)
 
@@ -54,14 +54,14 @@ def main():
  a.add('Compra movil uno','12.34');b.history();b.wait('Compra movil uno')
  b.add('Compra movil dos','56.78');a.history();a.wait('Compra movil dos');print('PASS: new expenses visible in both directions',flush=True)
  control('offline');a.add('Compra sin red','9.87');a.adb('shell','am','force-stop','es.bolsillo.app');a.adb('shell','am','start','-n','es.bolsillo.app/.MainActivity');a.history();a.wait('Compra sin red')
- b.history();assert 'Compra sin red' not in b.texts();control('online');a.click('⚙ Ajustes');a.click('Sincronizar ahora');a.wait('Sincronizado');b.history();b.wait('Compra sin red');print('PASS: offline creation survives restart and later synchronizes',flush=True)
+ b.history();assert 'Compra sin red' not in b.texts();control('online');a.click('Ajustes');a.click('Sincronizar ahora');a.wait('Sincronizado');b.history();b.wait('Compra sin red');print('PASS: offline creation survives restart and later synchronizes',flush=True)
  b.click('Compra movil uno');b.click('Eliminar');b.click('Eliminar');a.history()
  for _ in range(12):
   if 'Compra movil uno' not in a.texts():break
   time.sleep(1)
  assert 'Compra movil uno' not in a.texts();print('PASS: deletion propagates',flush=True)
  for p,name in ((a,'shared-phone-a.png'),(b,'shared-phone-b.png')):
-  p.click('◴ Resumen');p.click('Siempre');p.snapshot(name)
+  p.click('Resumen');p.click('Siempre');p.snapshot(name)
   stored=p.adb('shell','run-as','es.bolsillo.app','cat','shared_prefs/session.xml')
   assert 'test-access' not in stored and 'test-refresh' not in stored and 'prueba@example.invalid' not in stored
  assert control('status')['refreshes']>=2
