@@ -69,7 +69,7 @@ public final class SyncManager {
   catch(HttpError e){if(e.code==400||e.code==401){authenticated=false;store.clear();throw new AuthRequired();}throw e;}
   if(!fresh.getString("owner").equals(db.owner()))throw new IllegalStateException("Cuenta distinta");store.save(fresh);return fresh;
  }
- public synchronized void sync(){if(queued||!authenticated)return;queued=true;worker.execute(()->{
+ public synchronized void sync(){if(CloudConfig.URL.isEmpty())return;if(queued||!authenticated)return;queued=true;worker.execute(()->{
   boolean changed=false;
   try{
    status="Sincronizando…";notifyUI(false);JSONObject s=store.read();if(s==null)throw new IllegalStateException("Sin sesión");

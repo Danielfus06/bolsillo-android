@@ -68,3 +68,8 @@ El propietario pidió el 23 de noviembre de 2026 presentar dos versiones separad
 
 - Entrega Xiaomi 1.6 con código 7 y etiqueta v1.6.0-xiaomi. Samsung conserva 1.2. Se mantienen los protocolos, el esquema y los IDs de 1.5.
 - El tema sigue el modo de Android. Verificar el formulario, el balance, los movimientos y los ajustes en ambos temas. Las capturas del README solo muestran datos ficticios.
+
+## Samsung 1.6 · Historial local
+
+- Entrega Samsung `v1.6.0-samsung`, código 7. Compilar con `./build.ps1 -Samsung`, sin permiso de Internet ni configuración de Supabase. La entrega Xiaomi `v1.6.0-xiaomi` se conserva.
+- Mantener la firma, el identificador, la guía RegiStar y la actualización desde Samsung 1.2. Las categorías locales de ingreso 0 y 1 son Nómina y Extra. Conservar los identificadores al restaurar copias.

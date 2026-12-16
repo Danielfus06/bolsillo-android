@@ -11,28 +11,28 @@ Tu registro para Android: anota ingresos y gastos, consulta el balance y compart
 ![Sin conexión](https://img.shields.io/badge/Funciona-sin_conexión-244ED6?style=flat-square)
 ![Idioma](https://img.shields.io/badge/Idioma-Español-244ED6?style=flat-square)
 
-[**Versión 1 · Samsung**](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.2.0-samsung) · [**Versión 2 · Xiaomi**](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.6.0-xiaomi)
+[**Versión 1 · Samsung**](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.6.0-samsung) · [**Versión 2 · Xiaomi**](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.6.0-xiaomi)
 
 </div>
 
 ## Elige la versión para tu móvil
 
-**Xiaomi 1.6 estrena diseño, gráficos y modo oscuro automático.** Samsung conserva su entrega 1.2 con Mes, Año y Siempre. Instala la actualización encima de tu app para conservar los gastos.
+**Samsung y Xiaomi 1.6 comparten diseño, gráficos, ingresos y modo oscuro automático.** Samsung guarda el historial en el teléfono. Xiaomi permite compartirlo entre dos móviles. Instala la actualización encima de tu app para conservar los gastos.
 
 | | Versión 1 · Samsung | Versión 2 · Xiaomi |
 | --- | --- | --- |
 | **Móvil de referencia** | Samsung Galaxy S24 | Redmi Note 13 Pro 5G · HyperOS 3 |
-| **Versión interna actual** | **1.2**, actualiza desde 1.0 o 1.1 | **1.6**, actualiza desde 1.1 hasta 1.5 |
-| **Funciones** | Mes, Año y Siempre; datos locales | Ingresos, gastos y balance por Mes, Año y Siempre; cuenta común |
+| **Versión interna actual** | **1.6**, actualiza desde 1.0 o 1.2 | **1.6**, actualiza desde 1.1 hasta 1.5 |
+| **Funciones** | Ingresos, gastos y balance por Mes, Año y Siempre. Datos locales | Ingresos, gastos y balance por Mes, Año y Siempre; cuenta común |
 | **Acceso rápido** | Good Lock / RegiStar; también inicio y panel rápido | Inicio y Centro de control, según soporte del sistema |
-| **Instalador** | `Bolsillo-Samsung-1.2.apk` | `Bolsillo-Xiaomi-1.6.apk` |
-| **Descarga** | [**Descargar para Samsung**](https://github.com/Danielfus06/bolsillo-android/releases/download/v1.2.0-samsung/Bolsillo-Samsung-1.2.apk) | [**Descargar para Xiaomi**](https://github.com/Danielfus06/bolsillo-android/releases/download/v1.6.0-xiaomi/Bolsillo-Xiaomi-1.6.apk) |
+| **Instalador** | `Bolsillo-Samsung-1.6.apk` | `Bolsillo-Xiaomi-1.6.apk` |
+| **Descarga** | [**Descargar para Samsung**](https://github.com/Danielfus06/bolsillo-android/releases/download/v1.6.0-samsung/Bolsillo-Samsung-1.6.apk) | [**Descargar para Xiaomi**](https://github.com/Danielfus06/bolsillo-android/releases/download/v1.6.0-xiaomi/Bolsillo-Xiaomi-1.6.apk) |
 | **Instrucciones** | [Guía Samsung S24](entrega/LEEME-Samsung-S24.md) | [Guía Xiaomi / HyperOS 3](entrega/LEEME-Xiaomi-Redmi-Note-13-Pro.md) |
-| **Código de la entrega** | [v1.2.0-samsung](https://github.com/Danielfus06/bolsillo-android/tree/v1.2.0-samsung) | [v1.6.0-xiaomi](https://github.com/Danielfus06/bolsillo-android/tree/v1.6.0-xiaomi) |
+| **Código de la entrega** | [v1.6.0-samsung](https://github.com/Danielfus06/bolsillo-android/tree/v1.6.0-samsung) | [v1.6.0-xiaomi](https://github.com/Danielfus06/bolsillo-android/tree/v1.6.0-xiaomi) |
 
 **Antes de actualizar: [cómo conservar tus gastos](entrega/ACTUALIZAR-SIN-PERDER-GASTOS.md).** No desinstales. Como copia de seguridad usa JSON; el CSV no se importa en Bolsillo.
 
-«Versión 1» y «versión 2» identifican las entregas por marca. La descarga Samsung mantiene la app **1.2** local. La descarga Xiaomi incorpora **1.6**, con el mismo identificador y firma para actualizar sin perder gastos. El código actual de `main` corresponde a 1.6; las etiquetas conservan cada entrega.
+«Versión 1» y «versión 2» identifican las entregas por marca. La descarga Samsung mantiene la app **1.6** local. La descarga Xiaomi incorpora **1.6**, con el mismo identificador y firma para actualizar sin perder gastos. El código actual de `main` corresponde a 1.6; las etiquetas conservan cada entrega.
 
 Las entregas históricas se conservan: [Samsung original 1.0](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.0.0) y [Xiaomi original 1.1](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.1.0). No se han reemplazado esos APK ni sus etiquetas.
 
@@ -48,9 +48,20 @@ El importe aparece en primer plano al añadir un movimiento. El resumen muestra 
 <img src="entrega/Historial-1.6.png" alt="Historial en modo oscuro" width="30%">
 </p>
 
-*Capturas de emuladores con datos ficticios. Desde 1.5 basta con actualizar la aplicación en ambos teléfonos. No hay cambios en Supabase.*
+*Capturas de Xiaomi en emuladores con datos ficticios. Desde 1.5 basta con actualizar la aplicación en ambos teléfonos. No hay cambios en Supabase.*
 
-## Nóminas y extras de Jesús e Ivana
+## Samsung Galaxy S24 · Historial personal
+
+En **Añadir → Ingreso**, elige Nómina, Extra, Ventas, Regalos, Reembolsos u Otros ingresos. La app funciona sin conexión ni cuenta. En **Ajustes** encontrarás la guía para abrir Bolsillo con dos toques desde RegiStar. [Descargar la edición local de Samsung](https://github.com/Danielfus06/bolsillo-android/releases/download/v1.6.0-samsung/Bolsillo-Samsung-1.6.apk).
+
+<p align="center">
+<img src="entrega/Samsung-Ingreso-1.6.png" alt="Categorías de ingreso personales en Samsung" width="32%">
+<img src="entrega/Samsung-Ajustes-1.6.png" alt="Accesos rápidos y guía de RegiStar" width="32%">
+</p>
+
+Si vienes de [Samsung 1.2](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.2.0-samsung), instala el APK Samsung sobre tu aplicación actual. Las dos ediciones usan el mismo identificador. Para seguir compartiendo una cuenta de Xiaomi, conserva la edición Xiaomi.
+
+## Xiaomi · Nóminas y extras de Jesús e Ivana
 
 En **Añadir → Ingreso**, las nóminas y extras tienen cuatro botones: **Nómina Jesús**, **Nómina Ivana**, **Extra Jesús** y **Extra Ivana**. Se distinguen también en gráficos, filtros y exportaciones, y siguen sumando al balance común.
 
@@ -62,21 +73,21 @@ Si vienes de 1.4 y todavía no tienes las categorías por persona, ejecuta una v
 
 ## Ingresos y balance
 
-En **Añadir**, elige **Gasto** o **Ingreso**. Las categorías de ingresos incluyen Nómina Jesús, Nómina Ivana, Extra Jesús, Extra Ivana, Ventas, Regalos, Reembolsos y Otros ingresos.
+En **Añadir**, elige **Gasto** o **Ingreso**. En Xiaomi, las categorías de ingresos incluyen Nómina Jesús, Nómina Ivana, Extra Jesús, Extra Ivana, Ventas, Regalos, Reembolsos y Otros ingresos.
 
 En **Resumen**, cambia entre **Balance**, **Gastos** e **Ingresos**, manteniendo el selector **Mes / Año / Siempre**. El balance es ingresos menos gastos: **1.000 € − 100 € = 900 €**. Puede ser negativo y se calcula solo con los movimientos del periodo elegido; el balance mensual no arrastra meses anteriores.
 
-[Guía de ingresos y actualización 1.6](entrega/INGRESOS-Y-BALANCE.md). Actualiza ambos móviles y aplica las migraciones 002 y 003 de Supabase en orden, solo las que te falten para compartir también los ingresos. Se conservan gastos, cuentas y envíos pendientes.
+[Guía de ingresos y actualización 1.6](entrega/INGRESOS-Y-BALANCE.md). Solo para la sincronización de Xiaomi, actualiza ambos móviles y aplica las migraciones 002 y 003 de Supabase en orden, solo las que te falten para compartir también los ingresos. Se conservan gastos, cuentas y envíos pendientes.
 
 ## Mes, Año y Siempre
 
 | Periodo | Total y gráfico por categorías | Evolución y lista |
 | --- | --- | --- |
-| **Mes** | Ingresos, gastos o balance del mes seleccionado (Xiaomi 1.6) | Se conservan los últimos seis meses del gráfico y el historial mensual. |
-| **Año** | Ingresos, gastos o balance del año seleccionado (Xiaomi 1.6) | Doce meses, incluidos los que no tienen gastos. Las flechas cambian de año. El listado se agrupa por meses. |
-| **Siempre** | Total histórico de ingresos, gastos o balance (Xiaomi 1.6) | Gráfico y desglose por años; listado agrupado por año. |
+| **Mes** | Ingresos, gastos o balance del mes seleccionado | Se conservan los últimos seis meses del gráfico y el historial mensual. |
+| **Año** | Ingresos, gastos o balance del año seleccionado | Doce meses, incluidos los que no tienen gastos. Las flechas cambian de año. El listado se agrupa por meses. |
+| **Siempre** | Total histórico de ingresos, gastos o balance | Gráfico y desglose por años; listado agrupado por año. |
 
-En Xiaomi 1.6, el selector aparece en **Resumen** y **Movimientos**. Samsung 1.2 mantiene sus pantallas de gastos. El total histórico incluye los registros antiguos o restaurados: usa la fecha de cada gasto, no la fecha de instalación. Editar o eliminar un gasto actualiza los totales.
+En las dos ediciones, el selector aparece en **Resumen** y **Movimientos**. El total histórico incluye los registros antiguos o restaurados: usa la fecha de cada gasto, no la fecha de instalación. Editar o eliminar un gasto actualiza los totales.
 
 
 
@@ -98,7 +109,7 @@ Las dos entregas comparten el registro de gastos, las categorías, los gráficos
 | --- | --- |
 | **Accesos Android** | Solicitar un acceso en inicio o el botón Añadir gasto en el panel rápido. |
 | **Registro rápido** | Añadir importe en euros, concepto, categoría y fecha, con revisión antes de guardar. |
-| **Resumen por periodo** | Consultar el total mensual, anual o histórico; Xiaomi 1.6 separa ingresos, gastos y balance. |
+| **Resumen por periodo** | Consultar el total mensual, anual o histórico; cada edición separa ingresos, gastos y balance. |
 | **Gráfico por categorías** | Ver el reparto del gasto y el porcentaje de cada categoría. |
 | **Evolución** | Comparar seis meses, los doce meses de un año o los años de todo el historial. |
 | **Historial** | Buscar por concepto, filtrar por categoría y editar o eliminar movimientos. |
@@ -126,7 +137,7 @@ flowchart LR
 ## Instalar en tu móvil
 
 1. En tu app actual, guarda una copia desde **Ajustes → Guardar copia de seguridad** (JSON).
-2. Descarga el APK de tu marca (**Samsung 1.2** o **Xiaomi 1.6**) en la tabla de arriba y pásalo al móvil.
+2. Descarga el APK de tu marca (**Samsung 1.6** o **Xiaomi 1.6**) en la tabla de arriba y pásalo al móvil.
 3. Abre el APK y elige **Actualizar**, sin desinstalar ni borrar datos.
 4. Abre Bolsillo y comprueba tus gastos. En **Resumen → Siempre** puedes ver el total acumulado.
 
@@ -148,7 +159,7 @@ Las copias JSON de 1.6 conservan ingresos y gastos. También se pueden restaurar
 
 ## Estado del proyecto
 
-**Dos entregas actualizadas:** versión 1 · Samsung y versión 2 · Xiaomi, Samsung con app **1.2** local y Xiaomi con app **1.6** y sincronización opcional, interfaz en español, moneda EUR y categorías fijas. Compatible con Android 8 o posterior y compilada contra Android API 35.
+**Dos entregas actualizadas:** versión 1 · Samsung y versión 2 · Xiaomi, Samsung con app **1.6** local y Xiaomi con app **1.6** y sincronización opcional, interfaz en español, moneda EUR y categorías fijas. Compatible con Android 8 o posterior y compilada contra Android API 35.
 
 Se han comprobado en un emulador Android el registro, la confirmación, los gráficos, la persistencia tras cerrar la app, la edición sin duplicados, la eliminación y la exportación/restauración JSON. También hay pruebas de importes y precisión en céntimos.
 
@@ -160,18 +171,14 @@ El proyecto usa Java y las herramientas del Android SDK directamente, sin Gradle
 
 Necesitas Windows, PowerShell, un JDK compatible, Android SDK Build Tools **35.0.0** y la plataforma **android-35**. El script utiliza el JDK incluido en Android Studio.
 
-La rama `main` contiene el código más reciente y la documentación de ambas entregas. Para reproducir una entrega concreta, usa su etiqueta: `v1.2.0-samsung` para Samsung o `v1.6.0-xiaomi` para Xiaomi; las etiquetas anteriores conservan el código original.
+La rama `main` contiene el código más reciente y la documentación de ambas entregas. Para reproducir una entrega concreta, usa su etiqueta: `v1.6.0-samsung` para Samsung o `v1.6.0-xiaomi` para Xiaomi; las etiquetas anteriores conservan el código original.
 
 1. Clona el repositorio.
 2. Ajusta las variables `$sdk` y `$jdk` al principio de `build.ps1` a las rutas de tu equipo.
-3. Prepara la configuración pública local indicada en [supabase/README.md](supabase/README.md).
-4. Ejecuta desde la raíz del proyecto:
+3. Para Samsung ejecuta `./build.ps1 -Samsung`. Genera `entrega/Bolsillo-Samsung-1.6.apk` sin leer la configuración de Supabase y sin permiso de Internet.
+4. Para Xiaomi prepara la configuración pública descrita en [supabase/README.md](supabase/README.md) y ejecuta `./build.ps1`. Genera `entrega/Bolsillo-Xiaomi-1.6.apk` y `entrega/Bolsillo-1.6.apk`.
 
-```powershell
-.\build.ps1
-```
-
-El script actual genera `entrega/Bolsillo-1.6.apk` y `entrega/Bolsillo-Xiaomi-1.6.apk`. Requiere `.private/supabase-public.json` con `url` HTTPS y `publishable_key`; consulta la guía de Supabase. La entrega Samsung 1.2 se conserva en su etiqueta. En la primera compilación se crea una clave local en `.private/`. Esa carpeta está excluida de Git: consérvala de forma privada para poder firmar futuras actualizaciones con la misma clave. Una compilación con otra clave no puede actualizar directamente la aplicación ya instalada desde las versiones de este repositorio.
+En la primera compilación se crea una clave local en `.private/`. Esa carpeta está excluida de Git: consérvala de forma privada para poder firmar futuras actualizaciones con la misma clave. Una compilación con otra clave no puede actualizar directamente la aplicación ya instalada desde las versiones de este repositorio.
 
 ## Estructura
 

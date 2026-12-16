@@ -1,4 +1,5 @@
-param([switch]$TestBuild)
+param([switch]$TestBuild, [switch]$Samsung)
+if ($Samsung -and $TestBuild) { throw 'El servidor de pruebas solo corresponde a Xiaomi.' }
 $ErrorActionPreference = 'Stop'
 $sdk = 'C:\Users\danie\AppData\Local\Android\Sdk'
 $bt = Join-Path $sdk 'build-tools\35.0.0'
@@ -10,18 +11,30 @@ $apkPath = "entrega/Bolsillo-$appVersion.apk"
 function Check { if ($LASTEXITCODE -ne 0) { throw "Build failed: $LASTEXITCODE" } }
 New-Item -ItemType Directory -Force build/classes,build/dex,entrega,.private | Out-Null
 New-Item -ItemType Directory -Force build/generated | Out-Null
-$cloudFile = if ($TestBuild) { '.private/supabase-test-public.json' } else { '.private/supabase-public.json' }
-if (!(Test-Path $cloudFile)) { throw 'Falta la configuración pública de Supabase en .private. Consulta supabase/README.md.' }
-$cloud = Get-Content -Raw -Encoding UTF8 $cloudFile | ConvertFrom-Json
-if (!$TestBuild -and $cloud.url -notmatch '^https://[a-z0-9-]+\.supabase\.co$') { throw 'La entrega requiere una URL HTTPS de Supabase' }
-if ($cloud.publishable_key -notmatch '^sb_publishable_[A-Za-z0-9_-]+$') { throw 'Solo se permite una clave pública publishable' }
-if ($TestBuild -and $cloud.url -ne 'http://127.0.0.1:18765') { throw 'Las pruebas solo permiten el servidor local del emulador' }
+if ($Samsung) {
+ $cloud = @{url='';publishable_key=''}
+ $apkPath = "entrega/Bolsillo-Samsung-$appVersion.apk"
+} else {
+ $cloudFile = if ($TestBuild) { '.private/supabase-test-public.json' } else { '.private/supabase-public.json' }
+ if (!(Test-Path $cloudFile)) { throw 'Falta la configuración pública de Supabase en .private. Consulta supabase/README.md.' }
+ $cloud = Get-Content -Raw -Encoding UTF8 $cloudFile | ConvertFrom-Json
+ if (!$TestBuild -and $cloud.url -notmatch '^https://[a-z0-9-]+\.supabase\.co$') { throw 'La entrega requiere una URL HTTPS de Supabase' }
+ if ($cloud.publishable_key -notmatch '^sb_publishable_[A-Za-z0-9_-]+$') { throw 'Solo se permite una clave pública publishable' }
+ if ($TestBuild -and $cloud.url -ne 'http://127.0.0.1:18765') { throw 'Las pruebas solo permiten el servidor local del emulador' }
+}
 $testLiteral = if ($TestBuild) { 'true' } else { 'false' }
 $configDir = 'build/generated/es/bolsillo/app'
 New-Item -ItemType Directory -Force $configDir | Out-Null
 $configSource = 'package es.bolsillo.app; public final class CloudConfig { public static final String URL="' + $cloud.url + '"; public static final String KEY="' + $cloud.publishable_key + '"; public static final boolean TEST=' + $testLiteral + '; }'
 [IO.File]::WriteAllText((Join-Path $PWD "$configDir/CloudConfig.java"), $configSource)
 $buildManifest = 'app/AndroidManifest.xml'
+if ($Samsung) {
+ $localManifest = (Get-Content -Raw -Encoding UTF8 $buildManifest).Replace('<uses-permission android:name="android.permission.INTERNET" />','')
+ if ($localManifest.Contains('android.permission.INTERNET')) { throw 'Samsung requiere un manifiesto local sin acceso a Internet.' }
+ New-Item -ItemType Directory -Force build/samsung | Out-Null
+ $buildManifest = 'build/samsung/AndroidManifest.xml'
+ [IO.File]::WriteAllText((Join-Path $PWD $buildManifest), $localManifest)
+}
 if ($TestBuild) {
  $testManifest = (Get-Content -Raw -Encoding UTF8 $buildManifest).Replace('<application ', '<application android:usesCleartextTraffic="true" android:debuggable="true" ')
  New-Item -ItemType Directory -Force build/test-manifest | Out-Null
@@ -56,7 +69,7 @@ Check
 & "$jdk/bin/java.exe" -jar "$bt/lib/apksigner.jar" verify --verbose $apkPath
 Check
 Get-FileHash $apkPath -Algorithm SHA256
-# This release updates Xiaomi only; historical Samsung downloads remain intact.
-if (!$TestBuild) {
+# The Samsung output already uses its own filename.
+if (!$TestBuild -and !$Samsung) {
  Copy-Item $apkPath "entrega/Bolsillo-Xiaomi-$appVersion.apk" -Force
 }

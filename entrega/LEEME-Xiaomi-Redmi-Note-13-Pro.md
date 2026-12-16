@@ -7,7 +7,7 @@ Entrega Xiaomi actualizada. Versión interna de Android: **1.6**. Instalador: **
 
 [Descargar versión 2 · Xiaomi](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.6.0-xiaomi) · [Volver a las dos versiones](../README.md)
 
-Esta versión conserva el registro, las categorías, los gráficos, las copias y los accesos rápidos de Bolsillo, y añade el historial compartido mediante Supabase. La entrega Samsung 1.2 se mantiene separada en la portada del proyecto.
+Esta versión conserva el registro, las categorías, los gráficos, las copias y los accesos rápidos de Bolsillo, y añade el historial compartido mediante Supabase. La entrega Samsung 1.6 se mantiene separada en la portada del proyecto.
 
 <img src="Registro-1.6.png" alt="Nuevo formulario de Bolsillo para Android" width="320">
 

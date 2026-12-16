@@ -1,18 +1,20 @@
 # Versión 1 · Samsung Galaxy S24
 
-Entrega Samsung actualizada. Versión interna de Android: **1.2**. Instalador: **Bolsillo-Samsung-1.2.apk**.
+Entrega Samsung actualizada. Versión interna de Android: **1.6**. Instalador: **Bolsillo-Samsung-1.6.apk**.
 
-[Descargar versión 1 · Samsung](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.2.0-samsung) · [Volver a las dos versiones](../README.md)
+[Descargar versión 1 · Samsung](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.6.0-samsung) · [Volver a las dos versiones](../README.md)
+
+En Samsung 1.6 el tema sigue el modo claro u oscuro de Android. Puedes registrar gastos e ingresos y consultar **Balance**, **Gastos** e **Ingresos** por separado. Los datos se guardan en este móvil sin cuenta ni acceso a Internet.
 
 ## Actualizar sin perder tus gastos
 
 Guarda una copia **JSON** desde Ajustes y luego instala este APK **encima**, sin desinstalar ni borrar datos. No necesitas importar el CSV. Consulta la [guía de actualización](ACTUALIZAR-SIN-PERDER-GASTOS.md).
 
-En **Resumen** y **Gastos**, elige **Mes**, **Año** o **Siempre**. «Año» agrupa doce meses y «Siempre» suma todos los registros, incluidos los restaurados.
+En **Resumen** y **Movimientos**, elige **Mes**, **Año** o **Siempre**. «Año» agrupa doce meses y «Siempre» suma todos los registros, incluidos los restaurados.
 
 ## Instalar
 
-1. Pasa `Bolsillo-Samsung-1.2.apk` al teléfono con un cable USB o Quick Share.
+1. Pasa `Bolsillo-Samsung-1.6.apk` al teléfono con un cable USB o Quick Share.
 2. En el móvil, abre **Mis archivos → Descargas** (o la carpeta donde lo hayas guardado) y toca el APK.
 3. Sigue las indicaciones de Android para instalar esta app local. No está publicada en Google Play. Si Samsung bloquea la instalación, comprueba el mensaje antes de cambiar ningún ajuste.
 4. Abre **Bolsillo**. No necesita cuenta, permisos especiales ni conexión a Internet.
@@ -32,17 +34,18 @@ También puedes mantener pulsado el icono de Bolsillo y usar **Añadir gasto**. 
 ## Registrar y consultar
 
 - **Añadir:** importe en euros, concepto, categoría y fecha. Acepta coma o punto decimal. Toca **Revisar gasto** y después **Guardar**.
+- **Ingresos:** elige **Añadir → Ingreso** y selecciona Nómina, Extra, Ventas, Regalos, Reembolsos u Otros ingresos.
 - **Resumen:** selector Mes / Año / Siempre, total y categorías del periodo, seis meses de evolución, doce meses del año o desglose histórico por años. Las flechas cambian el mes o el año.
-- **Gastos:** historial del mes, año o completo, con búsqueda y filtro por categoría. Toca cualquier gasto para editarlo o eliminarlo.
+- **Movimientos:** historial del mes, año o completo, con búsqueda y filtro por categoría. Toca la fila con el lápiz para editar o eliminar cualquier ingreso o gasto.
 - **Ajustes:** instrucciones del gesto, copia de seguridad, restauración y exportación CSV.
 
-La app empieza vacía. Las imágenes de prueba muestran datos ficticios que no vienen en el instalador. Las nueve categorías son fijas en esta versión.
+La app empieza vacía. Las imágenes de prueba muestran datos ficticios que no vienen en el instalador. Hay nueve categorías de gastos y seis categorías de ingresos.
 
 ## Guardar una copia
 
-En **Ajustes → Guardar copia de seguridad**, elige dónde guardar el archivo JSON. Puedes copiarlo a tu ordenador o a tu almacenamiento habitual. Contiene tus gastos: consérvalo en un lugar privado.
+En **Ajustes → Guardar copia de seguridad**, elige dónde guardar el archivo JSON. Puedes copiarlo a tu ordenador o a tu almacenamiento habitual. Contiene tus gastos e ingresos: consérvalo en un lugar privado.
 
-Para recuperarlo, usa **Restaurar copia**. Se añaden los registros nuevos; los que ya tienen el mismo identificador no se sustituyen. Para trabajar con una hoja de cálculo, elige **Exportar gastos a CSV**.
+Para recuperarlo, usa **Restaurar copia**. Se añaden los registros nuevos; los que ya tienen el mismo identificador no se sustituyen. Para trabajar con una hoja de cálculo, elige **Exportar movimientos a CSV**.
 
 Los datos viven solo en este móvil: no se sincronizan con Notion, otros teléfonos ni servidores. Desinstalar la app o borrar sus datos elimina el historial local. Guarda una copia antes de hacerlo.
 

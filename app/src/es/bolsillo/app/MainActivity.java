@@ -33,7 +33,8 @@ public class MainActivity extends Activity {
   POSITIVE=dark?MINT:0xff007361; NEGATIVE=dark?CORAL:0xffb33541;
  }
  static final String[] CATS={"Comida y bebida","Compras","Transporte","Hogar","Ocio","Salud","Viajes","Suscripciones","Otros"};
- static final String[] INCOME_CATS={"Nómina (sin asignar)","Extra (sin asignar)","Ventas","Regalos","Reembolsos","Otros ingresos","Nómina Jesús","Nómina Ivana","Extra Jesús","Extra Ivana"};
+ static final boolean LOCAL=CloudConfig.URL.isEmpty();
+ static final String[] INCOME_CATS={LOCAL?"Nómina":"Nómina (sin asignar)",LOCAL?"Extra":"Extra (sin asignar)","Ventas","Regalos","Reembolsos","Otros ingresos","Nómina Jesús","Nómina Ivana","Extra Jesús","Extra Ivana"};
  static final int[] EXPENSE_ICONS={R.drawable.line_food,R.drawable.line_bag,R.drawable.line_car,R.drawable.line_house,R.drawable.line_play,R.drawable.line_health,R.drawable.line_plane,R.drawable.line_repeat,R.drawable.line_more};
  static final int[] INCOME_ICONS={R.drawable.line_work,R.drawable.line_extra,R.drawable.line_bag,R.drawable.line_gift,R.drawable.line_return,R.drawable.line_add,R.drawable.line_work,R.drawable.line_work,R.drawable.line_extra,R.drawable.line_extra};
  static final int[] COLORS={0xff305cf1,0xff009584,0xffe17a31,0xff8553da,0xffcb4679,0xff167ba5,0xff4664dd,0xff0b9a91,0xffaf6624,0xffa34393};
@@ -46,7 +47,7 @@ public class MainActivity extends Activity {
  final Handler syncHandler=new Handler(Looper.getMainLooper());
  final Runnable syncTick=new Runnable(){public void run(){sync.sync();syncHandler.postDelayed(this,8000);}};
  final SyncManager.Listener syncListener=changed->{if(isFinishing()||isDestroyed())return;updateSyncStatus();if(screen.equals("settings")&&shownLogin!=sync.signedIn())render();else if(changed&&screen.equals("summary")){ScrollView scroll=(ScrollView)body.getParent();int y=scroll.getScrollY();render();body.post(()->((ScrollView)body.getParent()).scrollTo(0,y));}else if(changed&&screen.equals("history"))fillHistory();};
- @Override protected void onResume(){super.onResume();sync.listen(syncListener);syncHandler.post(syncTick);updateSyncStatus();}
+ @Override protected void onResume(){super.onResume();if(LOCAL)return;sync.listen(syncListener);syncHandler.post(syncTick);updateSyncStatus();}
  @Override protected void onPause(){syncHandler.removeCallbacks(syncTick);sync.unlisten(syncListener);super.onPause();}
  int filter=0; EditText search; LinearLayout historyList; TextView historyTotal;
  @Override public void onCreate(Bundle b){super.onCreate(b);palette();
@@ -102,7 +103,7 @@ public class MainActivity extends Activity {
   mark.setBackground(bg(BLUE,10));mark.setClipToOutline(true);top.addView(mark,new LinearLayout.LayoutParams(dp(32),dp(32)));
   TextView brand=text("Bolsillo",21,INK,true);brand.setLetterSpacing(-.035f);brand.setTypeface(Typeface.DEFAULT_BOLD);
   brand.setPadding(dp(9),0,dp(4),0);brand.setSingleLine();brand.setAutoSizeTextTypeUniformWithConfiguration(14,large?20:21,1,android.util.TypedValue.COMPLEX_UNIT_DIP);brand.setMinimumHeight(dp(34));brand.setGravity(Gravity.CENTER_VERTICAL);top.addView(brand,new LinearLayout.LayoutParams(0,-2,1));
-  boolean linked=!db.owner().isEmpty();brandTag=text(linked?"Compartido":"Personal",12,MUTED,true);
+  boolean linked=!LOCAL&&!db.owner().isEmpty();brandTag=text(linked?"Compartido":"Personal",12,MUTED,true);
   brandTag.setCompoundDrawables(icon(linked?R.drawable.line_people:R.drawable.line_person,MUTED,17),null,null,null);
   if(large){
    brandTag.setTextSize(android.util.TypedValue.COMPLEX_UNIT_DIP,15);
@@ -137,7 +138,7 @@ public class MainActivity extends Activity {
   e.setHint(hint);e.setInputType(type);e.setMinimumHeight(dp(52));e.setPadding(dp(14),dp(10),dp(14),dp(10));
   e.setBackground(touch(SURFACE,13,LINE));e.setOnFocusChangeListener((v,focus)->v.setBackground(touch(SURFACE,13,focus?ACCENT:LINE)));return e;
  }
- void newForm(){editId=draftId;selected=draftCat;date=draftDate;if(editId!=null)heading(incomeForm()?"Editar ingreso":"Editar gasto");if(editId==null)choiceTabs(new String[]{"Gasto","Ingreso"},incomeForm()?1:0,i->{captureDraft();draftKind=i==1?"income":"expense";draftCat=i==1?6:0;render();});LinearLayout c=column();body.addView(c);
+ void newForm(){editId=draftId;selected=draftCat;date=draftDate;if(editId!=null)heading(incomeForm()?"Editar ingreso":"Editar gasto");if(editId==null)choiceTabs(new String[]{"Gasto","Ingreso"},incomeForm()?1:0,i->{captureDraft();draftKind=i==1?"income":"expense";draftCat=i==1&&!LOCAL?6:0;render();});LinearLayout c=column();body.addView(c);
   LinearLayout money=row();money.setGravity(Gravity.CENTER);money.setBackground(bg(SURFACE,18));
   money.setPadding(dp(16),dp(4),dp(16),dp(4));
   amount=input("0,00",InputType.TYPE_CLASS_NUMBER|InputType.TYPE_NUMBER_FLAG_DECIMAL);
@@ -149,6 +150,7 @@ public class MainActivity extends Activity {
   label(c,"Concepto");concept=input(incomeForm()?"¿De dónde viene el ingreso?":"¿En qué has gastado?",InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);concept.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(120)});concept.setText(draftConcept);c.addView(concept,new LinearLayout.LayoutParams(-1,-2));
   label(c,"Categoría");chips.clear();
   int[] order=incomeForm()?(editId!=null&&selected<2?new int[]{6,7,8,9,2,3,4,5,selected}:new int[]{6,7,8,9,2,3,4,5}):new int[]{0,1,2,3,4,5,6,7,8};
+  if(LOCAL&&incomeForm())order=selected>=6?new int[]{0,1,2,3,4,5,selected}:new int[]{0,1,2,3,4,5};
   int columns=large?2:(incomeForm()?2:3);
   for(int start=0;start<order.length;start+=columns){LinearLayout line=row();line.setBaselineAligned(false);for(int j=0;j<columns;j++){
    if(start+j>=order.length){line.addView(new View(this),new LinearLayout.LayoutParams(0,dp(66),1));continue;}
@@ -319,7 +321,14 @@ public class MainActivity extends Activity {
   heading("Movimientos");periodPicker();choiceTabs(new String[]{"Todos","Gastos","Ingresos"},kindFilter,i->{kindFilter=i;filter=0;render();});
   LinearLayout filters=large?column():row();body.addView(filters);
   search=input("Buscar concepto…",InputType.TYPE_CLASS_TEXT);search.setCompoundDrawables(icon(R.drawable.line_search,MUTED,20),null,null,null);search.setCompoundDrawablePadding(dp(6));search.setTextSize(14);search.setPadding(dp(10),dp(10),dp(5),dp(10));filters.addView(search,large?new LinearLayout.LayoutParams(-1,-2):new LinearLayout.LayoutParams(0,-2,1.35f));
-  Spinner spinner=new Spinner(this);ArrayList<String> options=new ArrayList<>();options.add("Todas las categorías");if(kindFilter!=2)for(String c:CATS)options.add(kindFilter==0?"Gastos · "+c:c);if(kindFilter!=1)for(String c:INCOME_CATS)options.add(kindFilter==0?"Ingresos · "+c:c);
+  Spinner spinner=new Spinner(this);ArrayList<String> options=new ArrayList<>();options.add("Todas las categorías");if(kindFilter!=2)for(String c:CATS)options.add(kindFilter==0?"Gastos · "+c:c);if(kindFilter!=1){
+   int count=INCOME_CATS.length;
+   if(LOCAL){
+    count=6;
+    for(ExpenseDb.Entry e:db.all())if(e.kind.equals("income")&&e.category>=6){count=INCOME_CATS.length;break;}
+   }
+   for(int i=0;i<count;i++)options.add(kindFilter==0?"Ingresos · "+INCOME_CATS[i]:INCOME_CATS[i]);
+  }
   spinner.setAdapter(new ArrayAdapter<String>(this,android.R.layout.simple_spinner_dropdown_item,options){
    @Override public View getView(int position,View convertView,ViewGroup parent){
     TextView title=text(position==0?"Categoría":getItem(position),14,INK,true);
@@ -341,7 +350,7 @@ public class MainActivity extends Activity {
   TextView t=text(title,19,INK,true);t.setCompoundDrawables(icon(glyph,ACCENT,23),null,null,null);
   t.setCompoundDrawablePadding(dp(10));return t;
  }
- void settings(){heading("Ajustes");syncSettings();
+ void settings(){heading("Ajustes");if(!LOCAL)syncSettings();
   LinearLayout quick=card(body);quick.addView(section("Accesos rápidos",R.drawable.line_add));gap(quick,12);
   quick.addView(text("Abre el formulario desde la pantalla de inicio o desde el panel de ajustes rápidos de tu móvil.",14,MUTED,false));gap(quick,16);
   quick.addView(button("Crear acceso en inicio",true,()->pinShortcut()));gap(quick,10);
@@ -356,13 +365,13 @@ public class MainActivity extends Activity {
   c.addView(text(help,14,MUTED,false));gap(c,16);
   if(guide==1){c.addView(button("Abrir Good Lock en Galaxy Store",false,()->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://galaxystore.samsung.com/detail/com.samsung.android.goodlock")));}catch(Exception ex){error("Busca Good Lock en Galaxy Store.");}}));gap(c,10);}
   c.addView(button("Cambiar teléfono",false,()->new AlertDialog.Builder(this).setTitle("Guía de acceso rápido").setSingleChoiceItems(names,guide,(dialog,which)->{getPreferences(MODE_PRIVATE).edit().putInt("device_guide",which).apply();dialog.dismiss();render();}).setNegativeButton("Cancelar",null).show()));gap(body,16);
-  LinearLayout data=card(body);data.addView(section("Tus datos",R.drawable.line_cloud));gap(data,10);data.addView(text("Sin compartir, los movimientos se guardan solo en este móvil. Si conectas tu cuenta, también se guardan en Supabase y aparecen en los otros móviles con esa cuenta. Conserva una copia JSON antes de actualizar o vincular. No hay conexión con Notion.",14,MUTED,false));gap(data,18);data.addView(button("Guardar copia de seguridad",true,()->export(false)));gap(data,10);data.addView(button("Restaurar copia",false,()->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("*/*");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,103);}));gap(data,10);data.addView(button("Exportar movimientos a CSV",false,()->export(true)));gap(data,12);data.addView(text("La restauración añade movimientos nuevos y conserva los existentes con el mismo identificador. El CSV sirve para consultar en hojas de cálculo; para restaurar usa la copia JSON.",12,MUTED,false));gap(body,22);body.addView(text("Bolsillo 1.6 · EUR",12,MUTED,false));}
+  LinearLayout data=card(body);data.addView(section("Tus datos",R.drawable.line_cloud));gap(data,10);data.addView(text(LOCAL?"Tus movimientos se guardan en este teléfono. Guarda una copia JSON antes de cambiar de móvil o de actualizar.":"Sin compartir, los movimientos se guardan solo en este móvil. Si conectas tu cuenta, también se guardan en Supabase y aparecen en los otros móviles con esa cuenta. Conserva una copia JSON antes de actualizar o vincular. No hay conexión con Notion.",14,MUTED,false));gap(data,18);data.addView(button("Guardar copia de seguridad",true,()->export(false)));gap(data,10);data.addView(button("Restaurar copia",false,()->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("*/*");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,103);}));gap(data,10);data.addView(button("Exportar movimientos a CSV",false,()->export(true)));gap(data,12);data.addView(text("La restauración añade movimientos nuevos y conserva los existentes con el mismo identificador. El CSV sirve para consultar en hojas de cálculo; para restaurar usa la copia JSON.",12,MUTED,false));gap(body,22);body.addView(text(LOCAL?"Bolsillo 1.6 · Samsung · EUR":"Bolsillo 1.6 · EUR",12,MUTED,false));}
  void updateSyncStatus(){
   if(brandTag!=null){
-   boolean linked=!db.owner().isEmpty();brandTag.setText(linked?"Compartido":"Personal");
+   boolean linked=!LOCAL&&!db.owner().isEmpty();brandTag.setText(linked?"Compartido":"Personal");
    brandTag.setCompoundDrawables(icon(linked?R.drawable.line_people:R.drawable.line_person,MUTED,17),null,null,null);
   }
-  if(headerSync!=null)headerSync.setVisibility(db.owner().isEmpty()?View.GONE:View.VISIBLE);
+  if(headerSync!=null)headerSync.setVisibility(LOCAL||db.owner().isEmpty()?View.GONE:View.VISIBLE);
   if(headerSync!=null)headerSync.setText(sync.status+(db.pending()>0?" · "+db.pending()+" pendientes":""));
   if(syncStatus!=null)syncStatus.setText(sync.status+(db.pending()>0?"\n"+db.pending()+" cambios guardados en este móvil pendientes de confirmar":""));
   if(conflictButton!=null){int count=db.conflicts();conflictButton.setText("Revisar cambios ("+count+")");conflictButton.setVisibility(count>0?View.VISIBLE:View.GONE);}
@@ -393,7 +402,7 @@ public class MainActivity extends Activity {
   new AlertDialog.Builder(this).setTitle("Elegir cambio · "+rows.size()+" pendientes").setMessage("Se modificó el mismo movimiento desde los dos móviles.\n\nEn este móvil:\n"+localText+"\n\nEn el historial común:\n"+remoteText).setNegativeButton("Más tarde",null).setNeutralButton("Usar compartido",(d,w)->resolveConflict(id,false)).setPositiveButton("Usar mi cambio",(d,w)->resolveConflict(id,true)).show();
  }catch(Exception e){error("No se pudo abrir la revisión. Tus cambios siguen guardados.");}}
  void resolveConflict(String id,boolean keep){try{db.resolve(id,keep);sync.sync();render();}catch(Exception e){error("No se pudo resolver el cambio.");}}
- int defaultGuide(){String maker=(Build.MANUFACTURER+" "+Build.BRAND).toLowerCase(Locale.ROOT);return maker.contains("xiaomi")||maker.contains("redmi")||maker.contains("poco")?0:maker.contains("samsung")?1:2;}
+ int defaultGuide(){if(LOCAL)return 1;String maker=(Build.MANUFACTURER+" "+Build.BRAND).toLowerCase(Locale.ROOT);return maker.contains("xiaomi")||maker.contains("redmi")||maker.contains("poco")?0:maker.contains("samsung")?1:2;}
  void pinShortcut(){
   android.content.pm.ShortcutManager manager=getSystemService(android.content.pm.ShortcutManager.class);
   if(manager==null||!manager.isRequestPinShortcutSupported()){shortcutHelp();return;}
