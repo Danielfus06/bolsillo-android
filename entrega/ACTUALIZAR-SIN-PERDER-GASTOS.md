@@ -1,19 +1,19 @@
 # Actualizar Bolsillo sin perder tus gastos
 
-**Si usas Samsung 1.2**, guarda una copia JSON y abre Bolsillo-Samsung-1.6.apk. Pulsa **Actualizar**. No necesitas cuenta ni Supabase.
+**Si usas Samsung 1.2 o 1.6**, guarda una copia JSON y abre Bolsillo-Samsung-1.7.apk. Pulsa **Actualizar**. No necesitas cuenta ni Supabase.
 
-**Si ya usas Xiaomi 1.5**, guarda una copia JSON y abre el APK 1.6 en cada móvil. Pulsa **Actualizar** sin desinstalar. No necesitas repetir ningún paso de Supabase. El modo oscuro sigue el ajuste de Android. Para editar o eliminar, toca la fila del movimiento marcada con un lápiz.
+**Si ya usas Xiaomi 1.5 o 1.6**, guarda una copia JSON y abre el APK 1.7 en cada móvil. Pulsa **Actualizar** sin desinstalar. No necesitas repetir ningún paso de Supabase. En **Ajustes → Apariencia**, pulsa el botón del tema actual y elige **Modo claro**, **Modo oscuro** o **Predeterminado del dispositivo**. Esta última opción sigue a Android y viene seleccionada al instalar o actualizar desde 1.6. La elección se guarda en cada móvil. Para editar o eliminar, toca la fila del movimiento marcada con un lápiz.
 
 
-**No desinstales la app ni borres sus datos.** Las actualizaciones 1.6 de ambas marcas conservan el mismo identificador y firma que las versiones anteriores, y conservan la base de datos local.
+**No desinstales la app ni borres sus datos.** Las actualizaciones 1.7 de ambas marcas conservan el mismo identificador y firma que las versiones anteriores, y conservan la base de datos local.
 
 ## Pasos recomendados
 
 1. En la app que ya tienes, entra en **Ajustes → Guardar copia de seguridad**.
 2. Guarda el archivo `.json` en una carpeta que puedas encontrar. Puedes copiarlo también al ordenador. Este archivo contiene los datos de tus gastos.
 3. Descarga el APK actual de tu marca desde el mismo repositorio:
-   - [Samsung](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.6.0-samsung): `Bolsillo-Samsung-1.6.apk`.
-   - [Xiaomi](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.6.0-xiaomi): `Bolsillo-Xiaomi-1.6.apk`.
+   - [Samsung](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.7.0-samsung): `Bolsillo-Samsung-1.7.apk`.
+   - [Xiaomi](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.7.0-xiaomi): `Bolsillo-Xiaomi-1.7.apk`.
 4. Abre el APK en el móvil y acepta **Actualizar**. No desinstales antes la versión anterior.
 5. Abre Bolsillo y comprueba **Resumen → Siempre** y **Movimientos → Siempre**. Deberías encontrar los registros que ya tenías.
 
@@ -42,7 +42,7 @@ Si la actualización falla, **no desinstales para resolverlo**: conserva la app 
 
 Las mismas opciones están en el listado **Movimientos** de ambas ediciones, con búsqueda y filtro por categoría. «Siempre» representa los gastos que has guardado en Bolsillo; no depende de la fecha en que descargaste la app.
 
-## Compartir desde Xiaomi 1.6
+## Compartir desde Xiaomi 1.7
 
 Actualizar no sube tus datos por sí solo. La incorporación al historial común se confirma después de iniciar sesión desde Ajustes. Usa la misma cuenta en ambos móviles y sigue la [guía de gastos compartidos](COMPARTIR-GASTOS.md). No importes la copia JSON si tus gastos ya aparecen tras actualizar.
 

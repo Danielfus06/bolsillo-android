@@ -1,14 +1,14 @@
 # Un historial común en los dos móviles
 
-**Si ya usas Xiaomi 1.5**, guarda una copia JSON y abre el APK 1.6 en cada móvil. Pulsa **Actualizar** sin desinstalar. No necesitas repetir ningún paso de Supabase. El modo oscuro sigue el ajuste de Android. Para editar o eliminar, toca la fila del movimiento marcada con un lápiz.
+**Si ya usas Xiaomi 1.5 o 1.6**, guarda una copia JSON y abre el APK 1.7 en cada móvil. Pulsa **Actualizar** sin desinstalar. No necesitas repetir ningún paso de Supabase. En **Ajustes → Apariencia**, pulsa el botón del tema actual y elige **Modo claro**, **Modo oscuro** o **Predeterminado del dispositivo**. Esta última opción sigue a Android y viene seleccionada al instalar o actualizar desde 1.6. La elección se guarda en cada móvil. Para editar o eliminar, toca la fila del movimiento marcada con un lápiz.
 
 
-La entrega **Xiaomi 1.6** permite usar una cuenta común de Bolsillo en dos móviles. Ambos pueden añadir, editar y eliminar gastos. Los totales de Mes, Año y Siempre incluyen el mismo historial una vez sincronizado.
+La entrega **Xiaomi 1.7** permite usar una cuenta común de Bolsillo en dos móviles. Ambos pueden añadir, editar y eliminar gastos. Los totales de Mes, Año y Siempre incluyen el mismo historial una vez sincronizado.
 
 ## Activarlo sin perder lo que ya tienes
 
 1. En cada móvil que ya tenga gastos, guarda una copia desde **Ajustes → Guardar copia de seguridad**. Es un archivo JSON, no CSV.
-2. Instala `Bolsillo-Xiaomi-1.6.apk` **encima de la app actual**, sin desinstalar ni borrar datos. En el segundo móvil puedes instalarla por primera vez.
+2. Instala `Bolsillo-Xiaomi-1.7.apk` **encima de la app actual**, sin desinstalar ni borrar datos. En el segundo móvil puedes instalarla por primera vez.
 3. En el primer móvil, abre **Ajustes → Historial compartido → Conectar cuenta común**.
 4. Introduce el correo y la contraseña de la cuenta creada en **Supabase → Authentication → Users**. No uses la contraseña de administración de Supabase.
 5. Revisa la explicación y pulsa **Compartir historial**. Los gastos locales se incorporan a la cuenta común y se descargan los que ya existan. Espera al mensaje **Sincronizado**.

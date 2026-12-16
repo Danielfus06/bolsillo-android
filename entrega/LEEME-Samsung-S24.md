@@ -1,10 +1,10 @@
 # Versión 1 · Samsung Galaxy S24
 
-Entrega Samsung actualizada. Versión interna de Android: **1.6**. Instalador: **Bolsillo-Samsung-1.6.apk**.
+Entrega Samsung actualizada. Versión interna de Android: **1.7**. Instalador: **Bolsillo-Samsung-1.7.apk**.
 
-[Descargar versión 1 · Samsung](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.6.0-samsung) · [Volver a las dos versiones](../README.md)
+[Descargar versión 1 · Samsung](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.7.0-samsung) · [Volver a las dos versiones](../README.md)
 
-En Samsung 1.6 el tema sigue el modo claro u oscuro de Android. Puedes registrar gastos e ingresos y consultar **Balance**, **Gastos** e **Ingresos** por separado. Los datos se guardan en este móvil sin cuenta ni acceso a Internet.
+En **Ajustes → Apariencia**, pulsa el botón del tema actual y elige **Modo claro**, **Modo oscuro** o **Predeterminado del dispositivo**. Esta última opción sigue a Android y viene seleccionada al instalar o actualizar desde 1.6. La elección se guarda en cada móvil. Puedes registrar gastos e ingresos y consultar **Balance**, **Gastos** e **Ingresos** por separado. Los datos se guardan en este móvil sin cuenta ni acceso a Internet.
 
 ## Actualizar sin perder tus gastos
 
@@ -14,7 +14,7 @@ En **Resumen** y **Movimientos**, elige **Mes**, **Año** o **Siempre**. «Año�
 
 ## Instalar
 
-1. Pasa `Bolsillo-Samsung-1.6.apk` al teléfono con un cable USB o Quick Share.
+1. Pasa `Bolsillo-Samsung-1.7.apk` al teléfono con un cable USB o Quick Share.
 2. En el móvil, abre **Mis archivos → Descargas** (o la carpeta donde lo hayas guardado) y toca el APK.
 3. Sigue las indicaciones de Android para instalar esta app local. No está publicada en Google Play. Si Samsung bloquea la instalación, comprueba el mensaje antes de cambiar ningún ajuste.
 4. Abre **Bolsillo**. No necesita cuenta, permisos especiales ni conexión a Internet.

@@ -1,13 +1,13 @@
 # Versión 2 · Xiaomi Redmi Note 13 Pro 5G · HyperOS 3
 
-**Si ya usas Xiaomi 1.5**, guarda una copia JSON y abre el APK 1.6 en cada móvil. Pulsa **Actualizar** sin desinstalar. No necesitas repetir ningún paso de Supabase. El modo oscuro sigue el ajuste de Android. Para editar o eliminar, toca la fila del movimiento marcada con un lápiz.
+**Si ya usas Xiaomi 1.5 o 1.6**, guarda una copia JSON y abre el APK 1.7 en cada móvil. Pulsa **Actualizar** sin desinstalar. No necesitas repetir ningún paso de Supabase. En **Ajustes → Apariencia**, pulsa el botón del tema actual y elige **Modo claro**, **Modo oscuro** o **Predeterminado del dispositivo**. Esta última opción sigue a Android y viene seleccionada al instalar o actualizar desde 1.6. La elección se guarda en cada móvil. Para editar o eliminar, toca la fila del movimiento marcada con un lápiz.
 
 
-Entrega Xiaomi actualizada. Versión interna de Android: **1.6**. Instalador: **Bolsillo-Xiaomi-1.6.apk**.
+Entrega Xiaomi actualizada. Versión interna de Android: **1.7**. Instalador: **Bolsillo-Xiaomi-1.7.apk**.
 
-[Descargar versión 2 · Xiaomi](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.6.0-xiaomi) · [Volver a las dos versiones](../README.md)
+[Descargar versión 2 · Xiaomi](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.7.0-xiaomi) · [Volver a las dos versiones](../README.md)
 
-Esta versión conserva el registro, las categorías, los gráficos, las copias y los accesos rápidos de Bolsillo, y añade el historial compartido mediante Supabase. La entrega Samsung 1.6 se mantiene separada en la portada del proyecto.
+Esta versión conserva el registro, las categorías, los gráficos, las copias y los accesos rápidos de Bolsillo, y añade el historial compartido mediante Supabase. La entrega Samsung 1.7 se mantiene separada en la portada del proyecto.
 
 <img src="Registro-1.6.png" alt="Nuevo formulario de Bolsillo para Android" width="320">
 
@@ -21,7 +21,7 @@ En **Resumen** y **Movimientos**, elige **Mes**, **Año** o **Siempre**. «Año�
 
 ## Instalar
 
-1. Descarga `Bolsillo-Xiaomi-1.6.apk` desde [la actualización 1.6](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.6.0-xiaomi). También puedes pasar el APK del ordenador al teléfono por USB o Quick Share.
+1. Descarga `Bolsillo-Xiaomi-1.7.apk` desde [la actualización 1.7](https://github.com/Danielfus06/bolsillo-android/releases/tag/v1.7.0-xiaomi). También puedes pasar el APK del ordenador al teléfono por USB o Quick Share.
 2. En el Redmi, abre el APK desde el gestor de archivos y sigue las indicaciones de Android.
 3. Abre Bolsillo. No necesita cuenta ni conexión para registrar gastos.
 
@@ -73,7 +73,7 @@ La restauración añade los gastos que no existan y no sustituye los que ya teng
 
 ## Qué se ha probado
 
-Compilación y firma Android. La versión 1.0 fue probada en un emulador y el propietario ha confirmado que funciona en su Samsung. La actualización 1.6 se verifica en un emulador Android; todavía queda probar la instalación y los accesos en el Redmi físico. No se ha simulado un Xiaomi ni se garantiza un gesto que el fabricante no ofrezca.
+Compilación y firma Android. La versión 1.0 fue probada en un emulador y el propietario ha confirmado que funciona en su Samsung. La actualización 1.7 se verifica en un emulador Android; todavía queda probar la instalación y los accesos en el Redmi físico. No se ha simulado un Xiaomi ni se garantiza un gesto que el fabricante no ofrezca.
 
 Referencia de Xiaomi sobre ajustes y accesibilidad, cuyas funciones varían según el dispositivo: [soporte oficial](https://www.mi.com/es/support/faq/details/KA-1131518/).
 

@@ -6,6 +6,7 @@ import android.content.*;
 import android.graphics.*;
 import android.graphics.drawable.*;
 import android.content.res.ColorStateList;
+import android.content.res.Configuration;
 import android.net.Uri;
 import android.view.*;
 import android.view.inputmethod.InputMethodManager;
@@ -22,6 +23,18 @@ public class MainActivity extends Activity {
  int BG,INK,MUTED,SURFACE,SOFT,ACCENT,LINE,POSITIVE,NEGATIVE,TRACK;
  boolean dark,large;
  static final int BLUE=0xff254fdc, MINT=0xff63e0cd, CORAL=0xffffab90;
+ static final String[] THEMES={"Predeterminado del dispositivo","Modo claro","Modo oscuro"};
+ int themeChoice;
+ @Override protected void attachBaseContext(Context base){
+  super.attachBaseContext(base);
+  themeChoice=base.getSharedPreferences("appearance",MODE_PRIVATE).getInt("theme",0);
+  if(themeChoice==1 || themeChoice==2){
+   // Override only the night bits, leaving locale, font scale and screen size to Android.
+   Configuration override=new Configuration();
+   override.uiMode=themeChoice==2?Configuration.UI_MODE_NIGHT_YES:Configuration.UI_MODE_NIGHT_NO;
+   applyOverrideConfiguration(override);
+  }else themeChoice=0;
+ }
  void palette(){
   android.content.res.Configuration config=getResources().getConfiguration();
   dark=(config.uiMode&android.content.res.Configuration.UI_MODE_NIGHT_MASK)==android.content.res.Configuration.UI_MODE_NIGHT_YES;
@@ -350,7 +363,25 @@ public class MainActivity extends Activity {
   TextView t=text(title,19,INK,true);t.setCompoundDrawables(icon(glyph,ACCENT,23),null,null,null);
   t.setCompoundDrawablePadding(dp(10));return t;
  }
- void settings(){heading("Ajustes");if(!LOCAL)syncSettings();
+ void chooseTheme(){
+  new AlertDialog.Builder(this).setTitle("Apariencia")
+   .setSingleChoiceItems(THEMES,themeChoice,(dialog,choice)->{
+    dialog.dismiss();
+    if(choice==themeChoice)return;
+    getSharedPreferences("appearance",MODE_PRIVATE).edit().putInt("theme",choice).apply();
+    recreate();
+   }).setNegativeButton("Cancelar",null).show();
+ }
+ void settings(){
+  heading("Ajustes");
+  LinearLayout appearance=card(body);
+  appearance.addView(section("Apariencia",R.drawable.line_theme));gap(appearance,12);
+  Button theme=button(THEMES[themeChoice],false,this::chooseTheme);
+  theme.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
+  theme.setCompoundDrawables(null,null,icon(R.drawable.line_right,ACCENT,18),null);
+  theme.setCompoundDrawablePadding(dp(6));
+  appearance.addView(theme,new LinearLayout.LayoutParams(-1,-2));gap(body,16);
+  if(!LOCAL)syncSettings();
   LinearLayout quick=card(body);quick.addView(section("Accesos rápidos",R.drawable.line_add));gap(quick,12);
   quick.addView(text("Abre el formulario desde la pantalla de inicio o desde el panel de ajustes rápidos de tu móvil.",14,MUTED,false));gap(quick,16);
   quick.addView(button("Crear acceso en inicio",true,()->pinShortcut()));gap(quick,10);
@@ -365,7 +396,7 @@ public class MainActivity extends Activity {
   c.addView(text(help,14,MUTED,false));gap(c,16);
   if(guide==1){c.addView(button("Abrir Good Lock en Galaxy Store",false,()->{try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://galaxystore.samsung.com/detail/com.samsung.android.goodlock")));}catch(Exception ex){error("Busca Good Lock en Galaxy Store.");}}));gap(c,10);}
   c.addView(button("Cambiar teléfono",false,()->new AlertDialog.Builder(this).setTitle("Guía de acceso rápido").setSingleChoiceItems(names,guide,(dialog,which)->{getPreferences(MODE_PRIVATE).edit().putInt("device_guide",which).apply();dialog.dismiss();render();}).setNegativeButton("Cancelar",null).show()));gap(body,16);
-  LinearLayout data=card(body);data.addView(section("Tus datos",R.drawable.line_cloud));gap(data,10);data.addView(text(LOCAL?"Tus movimientos se guardan en este teléfono. Guarda una copia JSON antes de cambiar de móvil o de actualizar.":"Sin compartir, los movimientos se guardan solo en este móvil. Si conectas tu cuenta, también se guardan en Supabase y aparecen en los otros móviles con esa cuenta. Conserva una copia JSON antes de actualizar o vincular. No hay conexión con Notion.",14,MUTED,false));gap(data,18);data.addView(button("Guardar copia de seguridad",true,()->export(false)));gap(data,10);data.addView(button("Restaurar copia",false,()->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("*/*");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,103);}));gap(data,10);data.addView(button("Exportar movimientos a CSV",false,()->export(true)));gap(data,12);data.addView(text("La restauración añade movimientos nuevos y conserva los existentes con el mismo identificador. El CSV sirve para consultar en hojas de cálculo; para restaurar usa la copia JSON.",12,MUTED,false));gap(body,22);body.addView(text(LOCAL?"Bolsillo 1.6 · Samsung · EUR":"Bolsillo 1.6 · EUR",12,MUTED,false));}
+  LinearLayout data=card(body);data.addView(section("Tus datos",R.drawable.line_cloud));gap(data,10);data.addView(text(LOCAL?"Tus movimientos se guardan en este teléfono. Guarda una copia JSON antes de cambiar de móvil o de actualizar.":"Sin compartir, los movimientos se guardan solo en este móvil. Si conectas tu cuenta, también se guardan en Supabase y aparecen en los otros móviles con esa cuenta. Conserva una copia JSON antes de actualizar o vincular. No hay conexión con Notion.",14,MUTED,false));gap(data,18);data.addView(button("Guardar copia de seguridad",true,()->export(false)));gap(data,10);data.addView(button("Restaurar copia",false,()->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.setType("*/*");i.addCategory(Intent.CATEGORY_OPENABLE);startActivityForResult(i,103);}));gap(data,10);data.addView(button("Exportar movimientos a CSV",false,()->export(true)));gap(data,12);data.addView(text("La restauración añade movimientos nuevos y conserva los existentes con el mismo identificador. El CSV sirve para consultar en hojas de cálculo; para restaurar usa la copia JSON.",12,MUTED,false));gap(body,22);body.addView(text(LOCAL?"Bolsillo 1.7 · Samsung · EUR":"Bolsillo 1.7 · EUR",12,MUTED,false));}
  void updateSyncStatus(){
   if(brandTag!=null){
    boolean linked=!LOCAL&&!db.owner().isEmpty();brandTag.setText(linked?"Compartido":"Personal");
